@@ -514,3 +514,112 @@ a{color:inherit}
   min-height: 0;
   overflow:hidden;
 }
+
+
+
+/* === RU v5: HARD ALIGNMENT (absolute layout) ===
+   Goal: every player card looks identical regardless of text length / missing rank.
+*/
+
+/* Force fixed card size */
+.player{
+  position: relative !important;
+  height: 230px !important;
+  min-height: 230px !important;
+  max-height: 230px !important;
+  overflow: hidden !important;
+  display: block !important; /* override any grid/flex */
+}
+
+/* Header zone (fixed) */
+.player-head-row{
+  position: absolute !important;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  height: 84px; /* fixed header height */
+  display: block !important;
+}
+
+/* Nick fixed box, clamp to 2 lines */
+.player-nick{
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: calc(100% - 170px); /* reserve space for right column */
+  max-width: calc(100% - 170px) !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+  line-height: 1.08;
+}
+
+/* Right column pinned */
+.player-head-right{
+  position: absolute !important;
+  top: 0;
+  right: 0;
+  width: 150px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Role pill fixed */
+.role-pill{
+  width: 86px;
+  height: 36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 0 !important;
+}
+
+/* Rank fixed */
+.rank-btn, .rank-placeholder{
+  width: 60px !important;
+  height: 60px !important;
+}
+.rank-icon{
+  width: 46px !important;
+  height: 46px !important;
+}
+
+/* Body area (we don't really use it, but keep for future) */
+.player-body{
+  position: absolute !important;
+  top: 112px; /* below header */
+  left: 16px;
+  right: 16px;
+  bottom: 72px; /* above actions */
+  overflow: hidden;
+}
+
+/* Actions pinned to bottom, same for all cards */
+.player-actions{
+  position: absolute !important;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  height: 48px;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 0 !important;
+}
+.player-actions .btn{
+  height: 48px !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  white-space: nowrap;
+}
+
+/* Make "Picked" state not change layout */
+.player.picked{
+  opacity: .55;
+}
