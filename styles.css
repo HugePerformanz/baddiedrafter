@@ -720,3 +720,61 @@ a{color:inherit}
   justify-content: center;
   white-space: nowrap;
 }
+
+
+
+/* === RU v7: kill leftover absolute rules (from v5) and enforce grid cleanly === */
+.player-actions, .player-top, .badges, .player-name, .rank-btn, .rank-placeholder, .player-body{
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+}
+/* Make sure card uses our grid layout */
+.player-inner{
+  height: 100% !important;
+  display: grid !important;
+  grid-template-rows: 92px 1fr 64px !important;
+  padding: 16px !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+.player-top{
+  display: grid !important;
+  grid-template-columns: 1fr 160px !important;
+  align-items: start !important;
+  gap: 12px !important;
+  height: 92px !important;
+}
+.player-name{
+  font-size: 18px !important;
+  font-weight: 950 !important;
+  line-height: 1.1 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.badges{
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+.player-actions{
+  margin: 0 !important;
+  align-self: end !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  height: 64px !important;
+  align-items: center !important;
+}
+.player-actions .btn{
+  height: 48px !important;
+}
