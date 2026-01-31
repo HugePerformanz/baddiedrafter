@@ -318,3 +318,92 @@ a{color:inherit}
 .main{
   padding-bottom: 72px;
 }
+
+
+
+/* === RU v3: header row + pin card buttons bottom + uniform teams grid === */
+
+/* Player cards: make column layout so actions stick to bottom */
+.player{
+  display:flex;
+  flex-direction:column;
+  min-height: 170px;
+}
+/* Ensure main content doesn't push buttons */
+.player-body{
+  flex: 1 1 auto;
+}
+
+/* Header: nick + role + rank in one row */
+.player-head-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.player-nick{
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.05;
+  max-width: 56%;
+  word-break: break-word;
+}
+.player-head-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex: 0 0 auto;
+}
+.role-pill{
+  text-transform: lowercase;
+}
+
+/* Pin action buttons to bottom of the player card */
+.player-actions{
+  margin-top:auto;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* Bigger role+rank block on the right */
+.role-pill{
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+  border-radius: 999px;
+}
+.rank-icon{
+  width: 52px !important;
+  height: 52px !important;
+}
+
+/* Teams grid: equal columns and consistent cards */
+.teams-grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.team{
+  display:flex;
+  flex-direction:column;
+  min-height: 160px;
+}
+.team .team-body{
+  flex:1 1 auto;
+}
+
+/* Make pick rows consistent */
+.pick-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.pick-rank{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width: 64px;
+}
