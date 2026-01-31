@@ -272,3 +272,49 @@ a{color:inherit}
   font-size: 12px;
   padding: 7px 10px;
 }
+
+
+
+/* === RU v2: bigger icons + sticky bottom controls === */
+
+/* Much bigger rank icons */
+.rank-icon{
+  width: 48px !important;
+  height: 48px !important;
+}
+
+/* Bigger role badge */
+.badge.red{
+  font-size: 15px;
+  padding: 9px 14px;
+}
+
+/* Player card layout tweak */
+.player .badges{
+  align-items: center;
+}
+
+/* Sticky bottom action bar for host */
+.host-controls{
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: linear-gradient(180deg, rgba(10,10,14,0.6), rgba(10,10,14,0.95));
+  backdrop-filter: blur(6px);
+  padding: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Smaller buttons but always visible */
+.host-controls .btn,
+.host-controls .ghost{
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+}
+
+/* Ensure page has space so sticky bar doesn't cover content */
+.page,
+.container,
+.main{
+  padding-bottom: 72px;
+}

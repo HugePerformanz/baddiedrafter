@@ -27,7 +27,7 @@ const RANK_ICONS = {
   gm: "assets/ranks/grandmaster.svg",
   grandmaster: "assets/ranks/grandmaster.svg",
   gmt: "assets/ranks/grandmaster.svg",
-  challenger: "assets/ranks/challenger.png"
+  challenger: "assets/ranks/challenger.webp"
 };
 
 function rankKey(rankRaw){
