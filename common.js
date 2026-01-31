@@ -143,22 +143,16 @@ async function publish(bus, state){
   }
 }
 function subscribe(bus, onState){
-  // Firebase realtime
+  // Firebase realtime (multi-device)
   if(window.FirebaseDraft?.listen){
     try{ window.FirebaseDraft.listen(onState); }catch(_){ /* ignore */ }
   }
-  // Fallback: localStorage updates (same device) — optional
+  // Fallback: localStorage updates (same device)
   window.addEventListener("storage", (e)=>{
     if(e.key === STORAGE_KEY && e.newValue){
-      try{ onState(JSON.parse(e.newValue)); }catch(_){ }
+      try{ onState(JSON.parse(e.newValue)); }catch(_){}
     }
   });
-});
-  if(bus){
-    bus.onmessage = (ev)=>{
-      if(ev?.data?.type === "state") onState(ev.data.state);
-    };
-  }
 }
 
 // Turn logic
