@@ -188,12 +188,19 @@ function pickedSet(state){ return new Set(state.picked || []); }
 
 
 function isPicked(player, state){ return pickedSet(state).has(player.id); }
-function compactPlayerCardHTML(player, state, bus, mode){
-  const picked = isPicked(player, state);
+function compactPlayerCardHTML(state, player, idx, opts){
+  const picked = (opts?.pickedSet?.has(player.id) || opts?.pickedSet?.has(String(idx))) ? true : false;
   const role = (player.main_role_raw || "-").toLowerCase();
-  const pickDisabled = (mode !== "host") || !state.started || picked;
-  const detailsText = "Детали";
-  const teamLabel = state.turnTeam || 1;
+  const canPick = !!opts?.canPick;
+  const allowPick = !!opts?.allowPick;
+  const teamLabel = currentTeam(state);
+
+  const disabled = !canPick || !allowPick || picked;
+
+  const pickLabel = picked
+    ? "Выбран"
+    : (!canPick ? "Ожидание" : (!allowPick ? "Только просмотр" : `Выбрать в Team ${teamLabel}`));
+
   return `
     <div class="player ${picked ? "picked" : ""}">
       <div class="player-inner">
@@ -208,10 +215,10 @@ function compactPlayerCardHTML(player, state, bus, mode){
         <div class="player-body"></div>
 
         <div class="player-actions actions-stack">
-          <button class="btn ${pickDisabled ? "disabled" : ""}" data-action="pick" data-id="${esc(player.id)}" ${pickDisabled ? "disabled" : ""}>
-            ${picked ? "Выбран" : (!state.started ? "Ожидание" : (mode !== "host" ? "Только просмотр" : `Выбрать в Team ${teamLabel}`))}
+          <button class="btn ${disabled ? "disabled" : ""}" data-pick="${idx}" ${disabled ? "disabled" : ""}>
+            ${pickLabel}
           </button>
-          <button class="btn ghost" data-action="details" data-id="${esc(player.id)}">${detailsText}</button>
+          <button class="btn ghost" data-details="${idx}">Детали</button>
         </div>
       </div>
     </div>`;
