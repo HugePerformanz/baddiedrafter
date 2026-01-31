@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BADDIE Draft • Captain View</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">BADDIE Draft (Captain View)</div>
+        <div class="subtitle">view-only • synced with Host (same browser)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="index.html" target="_blank" rel="noreferrer">🛠 Host page</a>
+      <button id="btnReconnect" class="ghost">🔄 Reconnect</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Viewer mode</div>
+          <div class="p">Captains can browse players and open details. Only the Host can pick.</div>
+        </div>
+        <div class="status" id="statusPill">Waiting for host…</div>
+      </div>
+      <div class="row">
+        <div class="pill" id="turnPill">Turn: —</div>
+        <div class="pill" id="countPill">0 / 0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Player pool</div>
+          <div class="p">Compact cards: nick / role / rank. View-only.</div>
+        </div>
+        <div class="row">
+          <input id="q" class="input" placeholder="Search: nick / role / champs / rank..." />
+          <select id="sort" class="select">
+            <option value="name">Sort: Nick</option>
+            <option value="role">Sort: Main role</option>
+            <option value="elo">Sort: Peak elo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="fMainRole" class="select"><option value="">Main role: all</option></select>
+        <select id="fElo" class="select"><option value="">Peak elo: all</option></select>
+        <button id="btnClearFilters" class="ghost">Clear</button>
+      </div>
+
+      <div id="players" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Teams</div>
+          <div class="p">Everyone can see picks. Active turn is highlighted.</div>
+        </div>
+      </div>
+
+      <div class="teams8" id="teamsWrap"></div>
+    </section>
+  </main>
+
+  <!-- Details modal -->
+  <div class="modal-backdrop hidden" id="detailsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="h" id="detailsTitle">Player details</div>
+          <div class="p">Full info.</div>
+        </div>
+        <button class="ghost" id="btnCloseDetails">✕</button>
+      </div>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+  <script type="module" src="firebase-sync.js"></script>
+  <script src="common.js"></script>
+  <script src="captain.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BADDIE Draft • Host</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">BADDIE Draft (Host)</div>
+        <div class="subtitle">8 teams • neon dark • red accent</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="captain.html" target="_blank" rel="noreferrer">🧑‍✈️ Captain page</a>
+      <button id="btnOpenImport" class="ghost">📥 Import CSV</button>
+      <button id="btnExport" class="ghost">📤 Export</button>
+      <button id="btnResetAll" class="ghost danger">↻ Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Draft setup</div>
+          <div class="p">Host controls the draft. Captains can use the Captain page (same PC/browser — sync via tabs/windows).</div>
+        </div>
+        <div class="status" id="statusPill">Not started</div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="card-h">Pick rule</div>
+          <select id="pickRule" class="select">
+            <option value="round_robin">Round-robin (1→8→1→...)</option>
+            <option value="snake">Snake (1..8, 8..1, repeat)</option>
+          </select>
+          <div class="tiny">Snake gives last team a double pick at the turn.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">Picks per team</div>
+          <input id="maxPicks" class="input" type="number" min="1" value="5" />
+        </div>
+
+        <div class="card">
+          <div class="card-h">Controls</div>
+          <div class="row">
+            <button id="btnStart" class="btn primary">▶ Start</button>
+            <button id="btnUndo" class="btn">↩ Undo</button>
+            <button id="btnEnd" class="btn">■ End</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Player pool (compact)</div>
+          <div class="p">Cards show only nick, role and rank. Use Details for full info.</div>
+        </div>
+        <div class="row">
+          <input id="q" class="input" placeholder="Search: nick / role / champs / rank..." />
+          <select id="sort" class="select">
+            <option value="name">Sort: Nick</option>
+            <option value="role">Sort: Main role</option>
+            <option value="elo">Sort: Peak elo</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="fMainRole" class="select"><option value="">Main role: all</option></select>
+        <select id="fElo" class="select"><option value="">Peak elo: all</option></select>
+        <button id="btnClearFilters" class="ghost">Clear</button>
+      </div>
+
+      <div id="players" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Teams</div>
+          <div class="p">Current turn is highlighted.</div>
+        </div>
+        <div class="row">
+          <div class="pill" id="turnPill">Turn: —</div>
+          <div class="pill" id="countPill">0 / 0</div>
+          <button id="btnCopyCaptainLink" class="ghost">Copy Captain link</button>
+        </div>
+      </div>
+
+      <div class="teams8" id="teamsWrap"></div>
+    </section>
+  </main>
+
+  <!-- Import modal -->
+  <div class="modal-backdrop hidden" id="importModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="h">Import CSV</div>
+          <div class="p">Header: discord_name, main_role_raw, off_role_raw, peak_elo_raw, lol_acc, main_role_char, off_role_char</div>
+        </div>
+        <button class="ghost" id="btnCloseImport">✕</button>
+      </div>
+      <textarea id="csvInput" class="textarea" spellcheck="false"></textarea>
+      <div class="row end">
+        <button id="btnImport" class="btn primary">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export modal -->
+  <div class="modal-backdrop hidden" id="exportModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="h">Export</div>
+          <div class="p">Copy the text or download JSON.</div>
+        </div>
+        <button class="ghost" id="btnCloseExport">✕</button>
+      </div>
+      <textarea id="exportOut" class="textarea" spellcheck="false"></textarea>
+      <div class="row end">
+        <button id="btnCopy" class="btn">Copy</button>
+        <button id="btnDownloadJson" class="btn primary">Download JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details modal -->
+  <div class="modal-backdrop hidden" id="detailsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="h" id="detailsTitle">Player details</div>
+          <div class="p">Full info.</div>
+        </div>
+        <button class="ghost" id="btnCloseDetails">✕</button>
+      </div>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+  <script type="module" src="firebase-sync.js"></script>
+  <script src="common.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>
