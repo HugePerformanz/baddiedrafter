@@ -41,10 +41,13 @@ function getRankIcon(rankRaw){
 function rankBadgeHTML(rankRaw){
   const key = rankKey(rankRaw);
   const icon = getRankIcon(rankRaw);
-  if(!key) return `<span class="rank-text">-</span>`;
-  if(!icon) return `<span class="rank-text">${esc(rankRaw)}</span>`;
+  // Keep fixed layout even when rank is missing
+  if(!key) return `<div class="rank-placeholder" title="rank: -">-</div>`;
+  if(!icon) return `<div class="rank-placeholder" title="${esc(key)}">${esc(key).slice(0,4).toUpperCase()}</div>`;
   // data-rank is used for click-to-filter
-  return `<button type="button" data-rank="${esc(key)}" title="${esc(key)}"><img class="rank-icon" src="${icon}" alt="${esc(key)}"/></button>`;
+  return `<button type="button" class="rank-btn" data-rank="${esc(key)}" title="${esc(key)}">
+            <img class="rank-icon" src="${icon}" alt="${esc(key)}"/>
+          </button>`;
 }
 
 function norm(s){ return (s ?? "").toString().trim().toLowerCase(); }

@@ -407,3 +407,110 @@ a{color:inherit}
   justify-content:center;
   min-width: 64px;
 }
+
+
+
+/* === RU v4: make ALL player cards perfectly aligned === */
+
+/* Fix card height + consistent internal rows */
+.player{
+  display:grid !important;
+  grid-template-rows: 76px 1fr 64px; /* header / body / actions */
+  min-height: 220px !important;
+  height: 220px;
+  align-items:stretch;
+}
+
+/* Header as two columns */
+.player-head-row{
+  display:grid !important;
+  grid-template-columns: 1fr 160px;
+  align-items:start;
+  gap:12px;
+  height: 76px;
+}
+
+/* Nick: clamp to 2 lines so header height is constant */
+.player-nick{
+  display:-webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow:hidden;
+  text-overflow: ellipsis;
+  max-width: 100% !important;
+}
+
+/* Right side: role on top, rank under it, aligned to top-right */
+.player-head-right{
+  display:flex !important;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:flex-start;
+  gap:10px;
+}
+
+/* Make role pill width consistent */
+.role-pill{
+  min-width: 74px;
+  text-align:center;
+}
+
+/* Rank button/placeholder fixed size so layout never jumps */
+.rank-btn,
+.rank-placeholder{
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.rank-btn{
+  all:unset;
+  cursor:pointer;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.rank-placeholder{
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.55);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* Rank icon always centered and same size */
+.rank-icon{
+  width: 44px !important;
+  height: 44px !important;
+}
+
+/* Actions pinned to bottom row, same height */
+.player-actions{
+  margin-top: 0 !important;
+  align-self:end;
+  height: 64px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items:center;
+}
+
+/* Make buttons same height */
+.player-actions .btn{
+  height: 44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Body row: keep empty space consistent */
+.player-body{
+  min-height: 0;
+  overflow:hidden;
+}
