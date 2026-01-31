@@ -186,6 +186,8 @@ function totalВыбратьedByTeam(state,i){ return state.history.filter(x=>x.
 function maxTotal(state){ return state.maxВыбратьs * TEAM_COUNT; }
 function pickedSet(state){ return new Set(state.picked || []); }
 
+
+function isPicked(player, state){ return pickedSet(state).has(player.id); }
 function compactPlayerCardHTML(player, state, bus, mode){
   const picked = isPicked(player, state);
   const role = (player.main_role_raw || "-").toLowerCase();
