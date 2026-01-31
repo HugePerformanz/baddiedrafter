@@ -186,27 +186,33 @@ function totalВыбратьedByTeam(state,i){ return state.history.filter(x=>x.
 function maxTotal(state){ return state.maxВыбратьs * TEAM_COUNT; }
 function pickedSet(state){ return new Set(state.picked || []); }
 
-function compactPlayerCardHTML(state, player, idx, opts){
-  const picked = (opts.pickedSet || new Set()).has(idx);
-  const canВыбратьNow = opts.canВыбрать && !picked && totalВыбратьedByTeam(state, state.turnIndex) < state.maxВыбратьs;
-  const allowВыбрать = opts.allowВыбрать && canВыбратьNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
-  const btnText = !state.started ? "Ожидание" : picked ? "Выбран" : `Выбрать for Team ${state.turnIndex+1}`;
+function compactPlayerCardHTML(player, state, bus, mode){
+  const picked = isPicked(player, state);
+  const role = (player.main_role_raw || "-").toLowerCase();
+  const pickDisabled = (mode !== "host") || !state.started || picked;
+  const detailsText = "Детали";
+  const teamLabel = state.turnTeam || 1;
   return `
-  <div class="player ${picked ? "picked" : ""}">
-    <div class="player-inner">
-      <div class="player-top">
-        <div class="player-name">${esc(player.discord_name || "-")}</div>
-        <div class="badges">
-          <div class="badge red">${esc(player.main_role_raw || "-")}</div>
-          <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
+    <div class="player ${picked ? "picked" : ""}">
+      <div class="player-inner">
+        <div class="player-top">
+          <div class="player-name" title="${esc(player.discord_name)}">${esc(player.discord_name)}</div>
+          <div class="badges-row">
+            <div class="role-circle" title="роль: ${esc(role)}">${esc(role)}</div>
+            ${rankBadgeHTML(player.peak_elo_raw)}
+          </div>
+        </div>
+
+        <div class="player-body"></div>
+
+        <div class="player-actions actions-stack">
+          <button class="btn ${pickDisabled ? "disabled" : ""}" data-action="pick" data-id="${esc(player.id)}" ${pickDisabled ? "disabled" : ""}>
+            ${picked ? "Выбран" : (!state.started ? "Ожидание" : (mode !== "host" ? "Только просмотр" : `Выбрать в Team ${teamLabel}`))}
+          </button>
+          <button class="btn ghost" data-action="details" data-id="${esc(player.id)}">${detailsText}</button>
         </div>
       </div>
-      <div class="player-actions">
-        <button class="btn primary" ${allowВыбрать ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
-        <button class="btn" data-details="${idx}">Детали</button>
-      </div>
-    </div>
-  </div>`;
+    </div>`;
 }
 
 function playerДеталиHTML(player){
