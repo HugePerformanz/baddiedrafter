@@ -39,3 +39,7 @@ Viewers can only browse and see picks live.
 ### Deploy
 Upload this folder to Netlify / Vercel / GitHub Pages (static hosting).
 Then share the Viewer link to captains.
+
+
+### Sync note
+- The player pool is published immediately after Import, so viewers see the updated pool without needing a pick.
