@@ -190,7 +190,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
   const picked = (opts.pickedSet || new Set()).has(idx);
   const canВыбратьNow = opts.canВыбрать && !picked && totalВыбратьedByTeam(state, state.turnIndex) < state.maxВыбратьs;
   const allowВыбрать = opts.allowВыбрать && canВыбратьNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
-  const btnText = !state.started ? "Waiting" : picked ? "Выбратьed" : `Выбрать for Team ${state.turnIndex+1}`;
+  const btnText = !state.started ? "Ожидание" : picked ? "Выбран" : `Выбрать for Team ${state.turnIndex+1}`;
   return `
   <div class="player ${picked ? "picked" : ""}">
     <div class="player-inner">
