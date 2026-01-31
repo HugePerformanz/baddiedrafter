@@ -193,7 +193,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
   const role = (player.main_role_raw || "-").toLowerCase();
   const canPick = !!opts?.canPick;
   const allowPick = !!opts?.allowPick;
-  const teamLabel = currentTeam(state);
+  const teamLabel = (opts?.team ?? state?.turnTeam ?? 1);
 
   const disabled = !canPick || !allowPick || picked;
 
