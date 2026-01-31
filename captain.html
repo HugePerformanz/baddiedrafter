@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BADDIE Draft • Captain View</title>
+  <title>BADDIE Драфт • Просмотр капитана</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -11,13 +11,13 @@
     <div class="brand">
       <div class="logo">B</div>
       <div>
-        <div class="title">BADDIE Draft (Captain View)</div>
-        <div class="subtitle">view-only • synced with Host (same browser)</div>
+        <div class="title">BADDIE Драфт (Просмотр капитана)</div>
+        <div class="subtitle">только просмотр • синхронизация с хостом (через интернет)</div>
       </div>
     </div>
     <div class="top-actions">
-      <a class="ghost" href="index.html" target="_blank" rel="noreferrer">🛠 Host page</a>
-      <button id="btnReconnect" class="ghost">🔄 Reconnect</button>
+      <a class="ghost" href="index.html" target="_blank" rel="noreferrer">🛠 Страница хоста</a>
+      <button id="btnReconnect" class="ghost">🔄 Переподключить</button>
     </div>
   </header>
 
@@ -25,13 +25,13 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <div class="h">Viewer mode</div>
-          <div class="p">Captains can browse players and open details. Only the Host can pick.</div>
+          <div class="h">Режим просмотра</div>
+          <div class="p">Капитаны могут смотреть игроков и открывать детали. Пикает только хост.</div>
         </div>
-        <div class="status" id="statusPill">Waiting for host…</div>
+        <div class="status" id="statusPill">Ожидание хоста…</div>
       </div>
       <div class="row">
-        <div class="pill" id="turnPill">Turn: —</div>
+        <div class="pill" id="turnPill">Ход: —</div>
         <div class="pill" id="countPill">0 / 0</div>
       </div>
     </section>
@@ -39,23 +39,23 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <div class="h">Player pool</div>
-          <div class="p">Compact cards: nick / role / rank. View-only.</div>
+          <div class="h">Пул игроков</div>
+          <div class="p">Карточки: ник / роль / ранг. Только просмотр.</div>
         </div>
         <div class="row">
-          <input id="q" class="input" placeholder="Search: nick / role / champs / rank..." />
+          <input id="q" class="input" placeholder="Поиск: ник / роль / чемпы / ранг..." />
           <select id="sort" class="select">
-            <option value="name">Sort: Nick</option>
-            <option value="role">Sort: Main role</option>
-            <option value="elo">Sort: Peak elo</option>
+            <option value="name">Сортировка: Ник</option>
+            <option value="role">Сортировка: Роль</option>
+            <option value="elo">Сортировка: Ранг</option>
           </select>
         </div>
       </div>
 
       <div class="filters">
-        <select id="fMainRole" class="select"><option value="">Main role: all</option></select>
-        <select id="fElo" class="select"><option value="">Peak elo: all</option></select>
-        <button id="btnClearFilters" class="ghost">Clear</button>
+        <select id="fMainRole" class="select"><option value="">Роль: все</option></select>
+        <select id="fElo" class="select"><option value="">Ранг: все</option></select>
+        <button id="btnСброситьFilters" class="ghost">Сбросить</button>
       </div>
 
       <div id="players" class="cards"></div>
@@ -64,8 +64,8 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <div class="h">Teams</div>
-          <div class="p">Everyone can see picks. Active turn is highlighted.</div>
+          <div class="h">Команды</div>
+          <div class="p">Все видят пики. Текущий ход подсвечен.</div>
         </div>
       </div>
 
@@ -78,8 +78,8 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <div class="h" id="detailsTitle">Player details</div>
-          <div class="p">Full info.</div>
+          <div class="h" id="detailsTitle">Детали игрока</div>
+          <div class="p">Полная информация.</div>
         </div>
         <button class="ghost" id="btnCloseDetails">✕</button>
       </div>

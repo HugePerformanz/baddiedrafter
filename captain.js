@@ -19,7 +19,7 @@ const els = {
   detailsModal: document.getElementById("detailsModal"),
   detailsTitle: document.getElementById("detailsTitle"),
   detailsBody: document.getElementById("detailsBody"),
-  btnCloseDetails: document.getElementById("btnCloseDetails"),
+  btnCloseДетали: document.getElementById("btnCloseДетали"),
 };
 
 function setStatus(text, kind){
@@ -61,19 +61,19 @@ function sortPlayers(list){
   return arr;
 }
 
-function openDetails(idx){
+function openДетали(idx){
   const p = state.players[idx];
   if(!p) return;
   els.detailsTitle.textContent = `Player details: ${p.discord_name || "-"}`;
-  els.detailsBody.innerHTML = playerDetailsHTML(p);
+  els.detailsBody.innerHTML = playerДеталиHTML(p);
   els.detailsModal.classList.remove("hidden");
 }
-function closeDetails(){ els.detailsModal.classList.add("hidden"); }
+function closeДетали(){ els.detailsModal.classList.add("hidden"); }
 
 function viewOnlyCardHTML(state, player, idx, picked){
-  const isPicked = picked.has(idx);
+  const isВыбран = picked.has(idx);
   return `
-  <div class="player ${isPicked ? "picked" : ""}">
+  <div class="player ${isВыбран ? "picked" : ""}">
     <div class="player-inner">
       <div class="player-top">
         <div class="player-name">${esc(player.discord_name || "-")}</div>
@@ -83,8 +83,8 @@ function viewOnlyCardHTML(state, player, idx, picked){
         </div>
       </div>
       <div class="player-actions">
-        <button class="btn" data-details="${idx}">Details</button>
-        <button class="btn" disabled>${isPicked ? "Picked" : "View only"}</button>
+        <button class="btn" data-details="${idx}">Детали</button>
+        <button class="btn" disabled>${isВыбран ? "Выбран" : "Только просмотр"}</button>
       </div>
     </div>
   </div>`;
@@ -99,7 +99,7 @@ function renderPlayers(){
   els.players.innerHTML = sorted.map(x => viewOnlyCardHTML(state, x.p, x.idx, picked)).join("");
 
   document.querySelectorAll("[data-details]").forEach(btn=>{
-    btn.addEventListener("click", ()=> openDetails(Number(btn.getAttribute("data-details"))));
+    btn.addEventListener("click", ()=> openДетали(Number(btn.getAttribute("data-details"))));
   });
   bindRankClicks();
 }
@@ -133,9 +133,9 @@ function renderTeams(){
 }
 
 function renderStatus(){
-  if(!state.started) setStatus("Waiting for host…", "none");
-  else if(state.ended) setStatus("Draft finished", "warn");
-  else setStatus("Draft in progress", "ok");
+  if(!state.started) setStatus("Ожидание хоста…", "none");
+  else if(state.ended) setStatus("Драфт завершён", "warn");
+  else setStatus("Идёт драфт", "ok");
 }
 function render(){
   renderStatus();
@@ -173,8 +173,8 @@ els.fElo.addEventListener("change", renderPlayers);
 els.btnClearFilters.addEventListener("click", ()=>{ els.q.value=""; els.fMainRole.value=""; els.fElo.value=""; renderPlayers(); });
 els.btnReconnect.addEventListener("click", ()=>{ state = loadState(); hydrateFilters(); render(); });
 
-els.btnCloseDetails.addEventListener("click", closeDetails);
-els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeDetails(); });
+els.btnCloseДетали.addEventListener("click", closeДетали);
+els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeДетали(); });
 
 subscribe(bus, (s)=>{
   if(!state.updatedAt || (s.updatedAt && s.updatedAt >= state.updatedAt)){

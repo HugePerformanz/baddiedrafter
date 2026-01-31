@@ -234,3 +234,41 @@ a{color:inherit}
   align-items:center;
   justify-content:center;
 }
+
+
+
+/* --- RU update: host controls compact, icons bigger --- */
+.top-actions .ghost, .top-actions .btn, .panel-head .ghost, .panel-head .btn{
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+
+.host-controls .btn, .host-controls .ghost{
+  font-size: 12px !important;
+  padding: 7px 10px !important;
+  border-radius: 12px !important;
+}
+
+/* Bigger rank icons everywhere */
+.rank-icon{
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* Make role badge (main role) a bit bigger */
+.badge.red{
+  font-size: 13px;
+  padding: 7px 10px;
+}
+
+/* Player card badges row a bit more spacious */
+.badges{
+  gap: 10px;
+}
+
+/* Host: make action buttons in cards smaller */
+.player-actions .btn{
+  font-size: 12px;
+  padding: 7px 10px;
+}

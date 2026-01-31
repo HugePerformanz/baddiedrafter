@@ -3,7 +3,7 @@ const TEAM_COUNT = 8;
 const CHANNEL_NAME = "baddie_draft_channel_v1";
 const STORAGE_KEY = "baddie_draft_state_v1";
 
-// Replace via Host Import CSV
+// Replace via Host Импорт CSV
 const DEFAULT_PLAYERS = [{
   discord_name: "це фреш бар",
   main_role_raw: "adc",
@@ -98,7 +98,7 @@ function blankState(){
     started: false,
     ended: false,
     pickRule: "round_robin",
-    maxPicks: 5,
+    maxВыбратьs: 5,
     turnIndex: 0,
     snakeDir: 1,
     captains: Array.from({length: TEAM_COUNT}, ()=>""),
@@ -156,7 +156,7 @@ function subscribe(bus, onState){
 }
 
 // Turn logic
-function nextTurnAfterPick(state){
+function nextTurnAfterВыбрать(state){
   if(state.pickRule === "round_robin"){
     state.turnIndex = (state.turnIndex + 1) % TEAM_COUNT;
     return;
@@ -179,15 +179,15 @@ function nextTurnAfterPick(state){
 
 function teamLabel(i){ return `Team ${i+1}`; }
 function teamName(state,i){ return state.captains[i]?.trim() ? state.captains[i].trim() : teamLabel(i); }
-function totalPickedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
-function maxTotal(state){ return state.maxPicks * TEAM_COUNT; }
+function totalВыбратьedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
+function maxTotal(state){ return state.maxВыбратьs * TEAM_COUNT; }
 function pickedSet(state){ return new Set(state.picked || []); }
 
 function compactPlayerCardHTML(state, player, idx, opts){
   const picked = (opts.pickedSet || new Set()).has(idx);
-  const canPickNow = opts.canPick && !picked && totalPickedByTeam(state, state.turnIndex) < state.maxPicks;
-  const allowPick = opts.allowPick && canPickNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
-  const btnText = !state.started ? "Waiting" : picked ? "Picked" : `Pick for Team ${state.turnIndex+1}`;
+  const canВыбратьNow = opts.canВыбрать && !picked && totalВыбратьedByTeam(state, state.turnIndex) < state.maxВыбратьs;
+  const allowВыбрать = opts.allowВыбрать && canВыбратьNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
+  const btnText = !state.started ? "Waiting" : picked ? "Выбратьed" : `Выбрать for Team ${state.turnIndex+1}`;
   return `
   <div class="player ${picked ? "picked" : ""}">
     <div class="player-inner">
@@ -199,14 +199,14 @@ function compactPlayerCardHTML(state, player, idx, opts){
         </div>
       </div>
       <div class="player-actions">
-        <button class="btn primary" ${allowPick ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
-        <button class="btn" data-details="${idx}">Details</button>
+        <button class="btn primary" ${allowВыбрать ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
+        <button class="btn" data-details="${idx}">Детали</button>
       </div>
     </div>
   </div>`;
 }
 
-function playerDetailsHTML(player){
+function playerДеталиHTML(player){
   const f = (k,v) => `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
   const link = player.lol_acc ? `<a href="${esc(player.lol_acc)}" target="_blank" rel="noreferrer">${esc(player.lol_acc)}</a>` : "-";
   return [
