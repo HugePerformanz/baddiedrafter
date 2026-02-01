@@ -1,7 +1,7 @@
 // Host logic
 const bus = createBus();
 let state = loadState();
-const isHost = new URLSearchParams(window.location.search).has("hostKey");
+const isHost = !!(window.DraftRoom && window.DraftRoom.isHost);
 
 
 const els = {
@@ -271,9 +271,9 @@ function copyCaptainLink(){
   const base = window.location.origin + window.location.pathname.replace(/\/index\.html?$/,"/");
   const link = `${base}captain.html?room=${encodeURIComponent(room)}`;
   navigator.clipboard.writeText(link).then(()=>{
-    els.btnCopyCaptainLink.textContent = "Скопировано!";
-    setTimeout(()=>els.btnCopyCaptainLink.textContent="Скопировать ссылку капитанам", 1200);
-  }).catch(()=> alert("Не удалось скопировать. Открой captain.html вручную."));
+    els.btnCopyCaptainLink.textContent = "Copied!";
+    setTimeout(()=>els.btnCopyCaptainLink.textContent="Copy Captain link", 1200);
+  }).catch(()=> alert("Copy failed. Open captain.html manually."));
 }
 
 
@@ -331,7 +331,7 @@ if(!isHost){
   [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport].forEach(b=>{
     if(b) b.disabled = true;
   });
-  setStatus("Нет hostKey (только просмотр)", "warn");
+  setStatus("Host key missing (read-only)", "warn");
 }
 
 subscribe(bus, (s)=>{

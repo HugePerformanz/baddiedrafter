@@ -3,7 +3,7 @@ const TEAM_COUNT = 8;
 const CHANNEL_NAME = "baddie_draft_channel_v1";
 const STORAGE_KEY = "baddie_draft_state_v1";
 
-// Replace via Host Импорт CSV
+// Replace via Host Import CSV
 const DEFAULT_PLAYERS = [{
   discord_name: "це фреш бар",
   main_role_raw: "adc",
@@ -41,13 +41,10 @@ function getRankIcon(rankRaw){
 function rankBadgeHTML(rankRaw){
   const key = rankKey(rankRaw);
   const icon = getRankIcon(rankRaw);
-  // Keep fixed layout even when rank is missing
-  if(!key) return `<div class="rank-placeholder" title="rank: -">-</div>`;
-  if(!icon) return `<div class="rank-placeholder" title="${esc(key)}">${esc(key).slice(0,4).toUpperCase()}</div>`;
+  if(!key) return `<span class="rank-text">-</span>`;
+  if(!icon) return `<span class="rank-text">${esc(rankRaw)}</span>`;
   // data-rank is used for click-to-filter
-  return `<button type="button" class="rank-btn" data-rank="${esc(key)}" title="${esc(key)}">
-            <img class="rank-icon" src="${icon}" alt="${esc(key)}"/>
-          </button>`;
+  return `<button type="button" data-rank="${esc(key)}" title="${esc(key)}"><img class="rank-icon" src="${icon}" alt="${esc(key)}"/></button>`;
 }
 
 function norm(s){ return (s ?? "").toString().trim().toLowerCase(); }
@@ -101,7 +98,7 @@ function blankState(){
     started: false,
     ended: false,
     pickRule: "round_robin",
-    maxВыбратьs: 5,
+    maxPicks: 5,
     turnIndex: 0,
     snakeDir: 1,
     captains: Array.from({length: TEAM_COUNT}, ()=>""),
@@ -159,7 +156,7 @@ function subscribe(bus, onState){
 }
 
 // Turn logic
-function nextTurnAfterChoose(state){
+function nextTurnAfterPick(state){
   if(state.pickRule === "round_robin"){
     state.turnIndex = (state.turnIndex + 1) % TEAM_COUNT;
     return;
@@ -183,45 +180,30 @@ function nextTurnAfterChoose(state){
 function teamLabel(i){ return `Team ${i+1}`; }
 function teamName(state,i){ return state.captains[i]?.trim() ? state.captains[i].trim() : teamLabel(i); }
 function totalPickedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
-function maxTotal(state){ return state.maxВыбратьs * TEAM_COUNT; }
+function maxTotal(state){ return state.maxPicks * TEAM_COUNT; }
 function pickedSet(state){ return new Set(state.picked || []); }
 
-
-function isPicked(player, state){ return pickedSet(state).has(player.id); }
 function compactPlayerCardHTML(state, player, idx, opts){
-  const picked = (opts?.pickedSet?.has(player.id) || opts?.pickedSet?.has(String(idx))) ? true : false;
-  const role = (player.main_role_raw || "-").toLowerCase();
-  const canPick = !!opts?.canPick;
-  const allowPick = !!opts?.allowPick;
-  const teamLabel = (opts?.team ?? state?.turnTeam ?? 1);
-
-  const disabled = !canPick || !allowPick || picked;
-
-  const pickLabel = picked
-    ? "Выбран"
-    : (!canPick ? "Ожидание" : (!allowPick ? "Только просмотр" : `Выбрать в Team ${teamLabel}`));
-
+  const picked = (opts.pickedSet || new Set()).has(idx);
+  const canPickNow = opts.canPick && !picked && totalPickedByTeam(state, state.turnIndex) < state.maxPicks;
+  const allowPick = opts.allowPick && canPickNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
+  const btnText = !state.started ? "Waiting" : picked ? "Picked" : `Pick for Team ${state.turnIndex+1}`;
   return `
-    <div class="player ${picked ? "picked" : ""}">
-      <div class="player-inner">
-        <div class="player-top">
-          <div class="player-name" title="${esc(player.discord_name)}">${esc(player.discord_name)}</div>
-          <div class="badges-row">
-            <div class="role-circle" title="роль: ${esc(role)}">${esc(role)}</div>
-            ${rankBadgeHTML(player.peak_elo_raw)}
-          </div>
-        </div>
-
-        <div class="player-body"></div>
-
-        <div class="player-actions actions-stack">
-          <button class="btn ${disabled ? "disabled" : ""}" data-pick="${idx}" ${disabled ? "disabled" : ""}>
-            ${pickLabel}
-          </button>
-          <button class="btn ghost" data-details="${idx}">Детали</button>
+  <div class="player ${picked ? "picked" : ""}">
+    <div class="player-inner">
+      <div class="player-top">
+        <div class="player-name">${esc(player.discord_name || "-")}</div>
+        <div class="badges">
+          <div class="badge red">${esc(player.main_role_raw || "-")}</div>
+          <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
         </div>
       </div>
-    </div>`;
+      <div class="player-actions">
+        <button class="btn primary" ${allowPick ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
+        <button class="btn" data-details="${idx}">Details</button>
+      </div>
+    </div>
+  </div>`;
 }
 
 function playerDetailsHTML(player){

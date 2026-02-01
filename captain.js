@@ -71,9 +71,9 @@ function openDetails(idx){
 function closeDetails(){ els.detailsModal.classList.add("hidden"); }
 
 function viewOnlyCardHTML(state, player, idx, picked){
-  const isВыбран = picked.has(idx);
+  const isPicked = picked.has(idx);
   return `
-  <div class="player ${isВыбран ? "picked" : ""}">
+  <div class="player ${isPicked ? "picked" : ""}">
     <div class="player-inner">
       <div class="player-top">
         <div class="player-name">${esc(player.discord_name || "-")}</div>
@@ -83,8 +83,8 @@ function viewOnlyCardHTML(state, player, idx, picked){
         </div>
       </div>
       <div class="player-actions">
-        <button class="btn" data-details="${idx}">Детали</button>
-        <button class="btn" disabled>${isВыбран ? "Выбран" : "Только просмотр"}</button>
+        <button class="btn" data-details="${idx}">Details</button>
+        <button class="btn" disabled>${isPicked ? "Picked" : "View only"}</button>
       </div>
     </div>
   </div>`;
@@ -133,9 +133,9 @@ function renderTeams(){
 }
 
 function renderStatus(){
-  if(!state.started) setStatus("Ожидание хоста…", "none");
-  else if(state.ended) setStatus("Драфт завершён", "warn");
-  else setStatus("Идёт драфт", "ok");
+  if(!state.started) setStatus("Waiting for host…", "none");
+  else if(state.ended) setStatus("Draft finished", "warn");
+  else setStatus("Draft in progress", "ok");
 }
 function render(){
   renderStatus();
@@ -173,7 +173,7 @@ els.fElo.addEventListener("change", renderPlayers);
 els.btnClearFilters.addEventListener("click", ()=>{ els.q.value=""; els.fMainRole.value=""; els.fElo.value=""; renderPlayers(); });
 els.btnReconnect.addEventListener("click", ()=>{ state = loadState(); hydrateFilters(); render(); });
 
-if(els.btnCloseDetails) els.btnCloseDetails.addEventListener("click", closeDetails);
+els.btnCloseDetails.addEventListener("click", closeDetails);
 els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeDetails(); });
 
 subscribe(bus, (s)=>{
