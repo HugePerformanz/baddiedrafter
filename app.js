@@ -112,7 +112,7 @@ const els = {
   btnResetAll: document.getElementById("btnResetAll"),
 };
 
-function teamLabel(i){ return `Team ${i+1}`; }
+function teamLabel(i){ return `Команда ${i+1}`; }
 function teamName(i){ return state.captains[i]?.trim() ? state.captains[i].trim() : teamLabel(i); }
 function totalPickedByTeam(i){ return state.history.filter(x=>x.teamIndex===i).length; }
 function maxTotal(){ return state.maxPicks * TEAM_COUNT; }
@@ -138,8 +138,8 @@ function buildCaptainInputs(){
         <div class="label">${teamLabel(i)}</div>
         <div class="tag ${i===state.turnIndex && state.started && !state.ended ? "red" : ""}">#${i+1}</div>
       </div>
-      <input class="input" id="cap_${i}" placeholder="Captain name (Discord nick)" value="${esc(state.captains[i] || "")}" />
-      <div class="tiny">Leave empty → uses “${teamLabel(i)}”.</div>
+      <input class="input" id="cap_${i}" placeholder="Имя капитана (ник в Discord)" value="${esc(state.captains[i] || "")}" />
+      <div class="tiny">Оставь пустым → будет “${teamLabel(i)}”.</div>
     </div>
   `).join("");
 
@@ -182,14 +182,14 @@ function startDraft(){
   state.pickRule = els.pickRule.value;
   state.maxPicks = Math.max(1, Number(els.maxPicks.value || 5));
   if(!validateCaptains()){
-    setStatus("Please fill captain names", "warn");
+    setStatus("Заполни имена капитанов", "warn");
     return;
   }
   state.started = true;
   state.ended = false;
   state.turnIndex = 0;
   state.snakeDir = 1;
-  setStatus("Draft in progress", "ok");
+  setStatus("Драфт идёт", "ok");
   render();
 }
 
@@ -205,7 +205,7 @@ function pickPlayer(idx){
 
   if(state.history.length >= maxTotal()){
     state.ended = true;
-    setStatus("Draft finished", "warn");
+    setStatus("Драфт завершён", "warn");
   }else{
     nextTurnAfterPick();
   }
@@ -241,7 +241,7 @@ function resetAll(){
   state.snakeDir=1;
   state.history=[];
   state.picked=new Set();
-  setStatus("Not started", "none");
+  setStatus("Не начато", "none");
   buildCaptainInputs();
   render();
 }
@@ -251,9 +251,9 @@ function hydrateFilters(){
   const offRoles = uniq(PLAYERS.map(p=>p.off_role_raw));
   const elos = uniq(PLAYERS.map(p=>p.peak_elo_raw));
 
-  els.fMainRole.innerHTML = '<option value="">Main role: all</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
-  els.fOffRole.innerHTML = '<option value="">Off role: all</option>' + offRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
-  els.fElo.innerHTML = '<option value="">Peak elo: all</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fMainRole.innerHTML = '<option value="">Основная роль: все</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fOffRole.innerHTML = '<option value="">Вторая роль: все</option>' + offRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fElo.innerHTML = '<option value="">Пик эло: все</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
 }
 
 function matchPlayer(p){
@@ -280,7 +280,7 @@ function playerCard(p, idx){
   const t = state.turnIndex;
   const disabled = !canPick() || picked || (totalPickedByTeam(t) >= state.maxPicks);
 
-  const btnText = !state.started ? "Start draft" : picked ? "Picked" : `PICK for Team ${t+1}`;
+  const btnText = !state.started ? "Начать драфт" : picked ? "Выбран" : `Пик за Команду ${t+1}`;
 
   return `
   <div class="player ${picked ? "picked" : ""}">
@@ -295,9 +295,9 @@ function playerCard(p, idx){
       </div>
 
       <div class="player-mid">
-        <div class="field"><div class="k">LOL ACCOUNT</div><div class="v">${p.lol_acc ? `<a href="${esc(p.lol_acc)}" target="_blank" rel="noreferrer">LeagueOfGraphs</a>` : "-"}</div></div>
-        <div class="field"><div class="k">MAIN CHAMPS</div><div class="v">${esc(p.main_role_char || "-")}</div></div>
-        <div class="field"><div class="k">OFF CHAMPS</div><div class="v">${esc(p.off_role_char || "-")}</div></div>
+        <div class="field"><div class="k">АККАУНТ LOL</div><div class="v">${p.lol_acc ? `<a href="${esc(p.lol_acc)}" target="_blank" rel="noreferrer">LeagueOfGraphs</a>` : "-"}</div></div>
+        <div class="field"><div class="k">МЕЙН ЧЕМПЫ</div><div class="v">${esc(p.main_role_char || "-")}</div></div>
+        <div class="field"><div class="k">ОФФ ЧЕМПЫ</div><div class="v">${esc(p.off_role_char || "-")}</div></div>
       </div>
 
       <div class="player-actions">
@@ -314,7 +314,7 @@ function renderTeams(){
       <div class="team ${state.started && !state.ended && state.turnIndex===i ? "active" : ""}">
         <div class="team-head">
           <div class="team-name">${esc(teamName(i))}</div>
-          <div class="team-meta">${picks.length} / ${state.maxPicks} picks</div>
+          <div class="team-meta">${picks.length} / ${state.maxPicks} пиков</div>
         </div>
         <div class="team-list">
           ${picks.map((p,idx)=>`
@@ -336,7 +336,7 @@ function renderTeams(){
 
   els.teamsWrap.innerHTML = teamsHtml;
 
-  els.turnPill.textContent = state.started ? `Turn: Team ${state.turnIndex+1} (${teamName(state.turnIndex)})` : "Turn: —";
+  els.turnPill.textContent = state.started ? `Ход: Команда ${state.turnIndex+1} (${teamName(state.turnIndex)})` : "Ход: —";
   els.countPill.textContent = `${state.history.length} / ${maxTotal()}`;
 
   // update captain tags highlighting
@@ -344,9 +344,9 @@ function renderTeams(){
 }
 
 function render(){
-  if(!state.started) setStatus("Not started", "none");
-  else if(state.ended) setStatus("Draft finished", "warn");
-  else setStatus("Draft in progress", "ok");
+  if(!state.started) setStatus("Не начато", "none");
+  else if(state.ended) setStatus("Драфт завершён", "warn");
+  else setStatus("Драфт идёт", "ok");
 
   state.q = els.q.value;
   state.sort = els.sort.value;
@@ -374,7 +374,7 @@ function doImport(){
   const rows = parseCsv(txt);
   const needed = ["discord_name","main_role_raw","off_role_raw","peak_elo_raw","lol_acc","main_role_char","off_role_char"];
   const ok = rows.length && needed.every(k => Object.prototype.hasOwnProperty.call(rows[0], k));
-  if(!ok){ alert("CSV header mismatch. Please check column names."); return; }
+  if(!ok){ alert("Неверный заголовок CSV. Проверь названия колонок."); return; }
 
   PLAYERS.length = 0;
   rows.forEach(r => PLAYERS.push({
@@ -396,19 +396,19 @@ function doImport(){
 
 function openExport(){
   const lines=[];
-  lines.push("BADDIE Draft results");
-  lines.push(`Teams: ${TEAM_COUNT} • Rule: ${state.pickRule} • Picks/team: ${state.maxPicks}`);
+  lines.push("Результаты BADDIE Draft");
+  lines.push(`Команд: ${TEAM_COUNT} • Правило: ${state.pickRule} • Пиков на команду: ${state.maxPicks}`);
   lines.push("");
 
   for(let i=0;i<TEAM_COUNT;i++){
     const picks = state.history.filter(x=>x.teamIndex===i).map(x=>PLAYERS[x.playerIndex]);
     lines.push(`${teamLabel(i)} — ${teamName(i)}`);
-    if(!picks.length) lines.push("  (no picks)");
+    if(!picks.length) lines.push("  (пиков нет)");
     else lines.push(...picks.map((p,idx)=>`  ${idx+1}. ${p.discord_name} (${p.main_role_raw}/${p.off_role_raw}) • ${p.peak_elo_raw}`));
     lines.push("");
   }
 
-  lines.push(`Progress: ${state.history.length}/${maxTotal()} • Turn: Team ${state.turnIndex+1}`);
+  lines.push(`Прогресс: ${state.history.length}/${maxTotal()} • Ход: Команда ${state.turnIndex+1}`);
   els.exportOut.value = lines.join("\n");
   els.exportModal.classList.remove("hidden");
 }
@@ -460,7 +460,7 @@ els.btnCopy.addEventListener("click", copyExport);
 els.btnDownloadJson.addEventListener("click", downloadJson);
 
 els.btnResetAll.addEventListener("click", () => {
-  if(confirm("Reset captains and picks?")){
+  if(confirm("Сбросить капитанов и пики?")){
     state.captains = Array.from({length: TEAM_COUNT}, ()=>"");
     resetAll();
   }

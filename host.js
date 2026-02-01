@@ -56,8 +56,8 @@ function setStatus(text, kind){
 function hydrateFilters(){
   const mainRoles = uniq(state.players.map(p=>p.main_role_raw));
   const elos = uniq(state.players.map(p=>p.peak_elo_raw));
-  els.fMainRole.innerHTML = '<option value="">Main role: all</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
-  els.fElo.innerHTML = '<option value="">Peak elo: all</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fMainRole.innerHTML = '<option value="">Основная роль: все</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fElo.innerHTML = '<option value="">Пик эло: все</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
 }
 
 function matchPlayer(p){
@@ -82,7 +82,7 @@ function sortPlayers(list){
 function openDetails(idx){
   const p = state.players[idx];
   if(!p) return;
-  els.detailsTitle.textContent = `Player details: ${p.discord_name || "-"}`;
+  els.detailsTitle.textContent = `Детали игрока: ${p.discord_name || "-"}`;
   els.detailsBody.innerHTML = playerDetailsHTML(p);
   els.detailsModal.classList.remove("hidden");
 }
@@ -130,15 +130,15 @@ function renderTeams(){
       </div>`;
   }).join("");
 
-  els.turnPill.textContent = state.started ? `Turn: Team ${state.turnIndex+1} (${teamName(state,state.turnIndex)})` : "Turn: —";
+  els.turnPill.textContent = state.started ? `Ход: Команда ${state.turnIndex+1} (${teamName(state,state.turnIndex)})` : "Ход: —";
   els.countPill.textContent = `${state.history.length} / ${maxTotal(state)}`;
   bindRankClicks();
 }
 
 function renderStatus(){
-  if(!state.started) setStatus("Not started", "none");
-  else if(state.ended) setStatus("Draft finished", "warn");
-  else setStatus("Draft in progress", "ok");
+  if(!state.started) setStatus("Не начато", "none");
+  else if(state.ended) setStatus("Драфт завершён", "warn");
+  else setStatus("Драфт идёт", "ok");
 }
 function render(){
   els.pickRule.value = state.pickRule;
@@ -200,7 +200,7 @@ function endDraft(){
 function resetAll(){
   if(!isHost) return;
 
-  if(!confirm("Reset draft state (picks) but keep players?")) return;
+  if(!confirm("Сбросить драфт (пики), но оставить игроков?")) return;
   state.started = false; state.ended = false;
   state.turnIndex = 0; state.snakeDir = 1;
   state.history = []; state.picked = [];
@@ -217,7 +217,7 @@ function doImport(){
   const rows = parseCsv(txt);
   const needed = ["discord_name","main_role_raw","off_role_raw","peak_elo_raw","lol_acc","main_role_char","off_role_char"];
   const ok = rows.length && needed.every(k => Object.prototype.hasOwnProperty.call(rows[0], k));
-  if(!ok){ alert("CSV header mismatch. Check column names."); return; }
+  if(!ok){ alert("Неверный заголовок CSV. Проверь названия колонок."); return; }
   state.players = rows.map(r=>({
     discord_name: r.discord_name,
     main_role_raw: r.main_role_raw,
@@ -237,13 +237,13 @@ function doImport(){
 
 function openExport(){
   const lines=[];
-  lines.push("BADDIE Draft results");
-  lines.push(`Teams: 8 • Rule: ${state.pickRule} • Picks/team: ${state.maxPicks}`);
+  lines.push("Результаты BADDIE Draft");
+  lines.push(`Команд: 8 • Правило: ${state.pickRule} • Пиков на команду: ${state.maxPicks}`);
   lines.push("");
   for(let i=0;i<TEAM_COUNT;i++){
     const picks = state.history.filter(x=>x.teamIndex===i).map(x=>state.players[x.playerIndex]);
     lines.push(`${teamLabel(i)} — ${teamName(state,i)}`);
-    if(!picks.length) lines.push("  (no picks)");
+    if(!picks.length) lines.push("  (пиков нет)");
     else lines.push(...picks.map((p,idx)=>`  ${idx+1}. ${p.discord_name} (${p.main_role_raw}) • ${p.peak_elo_raw}`));
     lines.push("");
   }
@@ -272,9 +272,9 @@ function copyCaptainLink(){
   const base = window.location.origin + window.location.pathname.replace(/\/index\.html?$/,"/");
   const link = `${base}captain.html?room=${encodeURIComponent(room)}`;
   navigator.clipboard.writeText(link).then(()=>{
-    els.btnCopyCaptainLink.textContent = "Copied!";
-    setTimeout(()=>els.btnCopyCaptainLink.textContent="Copy Captain link", 1200);
-  }).catch(()=> alert("Copy failed. Open captain.html manually."));
+    els.btnCopyCaptainLink.textContent = "Скопировано!";
+    setTimeout(()=>els.btnCopyCaptainLink.textContent="Скопировать ссылку капитана", 1200);
+  }).catch(()=> alert("Не удалось скопировать. Открой captain.html вручную."));
 }
 
 
@@ -332,7 +332,7 @@ if(!isHost){
   [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport].forEach(b=>{
     if(b) b.disabled = true;
   });
-  setStatus("Host key missing (read-only)", "warn");
+  setStatus("Ключ хоста не указан (только просмотр)", "warn");
 }
 
 subscribe(bus, (s)=>{

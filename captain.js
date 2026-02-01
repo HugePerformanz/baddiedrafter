@@ -38,8 +38,8 @@ function setStatus(text, kind){
 function hydrateFilters(){
   const mainRoles = uniq(state.players.map(p=>p.main_role_raw));
   const elos = uniq(state.players.map(p=>p.peak_elo_raw));
-  els.fMainRole.innerHTML = '<option value="">Main role: all</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
-  els.fElo.innerHTML = '<option value="">Peak elo: all</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fMainRole.innerHTML = '<option value="">Основная роль: все</option>' + mainRoles.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  els.fElo.innerHTML = '<option value="">Пик эло: все</option>' + elos.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
 }
 
 function matchPlayer(p){
@@ -64,7 +64,7 @@ function sortPlayers(list){
 function openDetails(idx){
   const p = state.players[idx];
   if(!p) return;
-  els.detailsTitle.textContent = `Player details: ${p.discord_name || "-"}`;
+  els.detailsTitle.textContent = `Детали игрока: ${p.discord_name || "-"}`;
   els.detailsBody.innerHTML = playerDetailsHTML(p);
   els.detailsModal.classList.remove("hidden");
 }
@@ -83,8 +83,8 @@ function viewOnlyCardHTML(state, player, idx, picked){
         </div>
       </div>
       <div class="player-actions">
-        <button class="btn" data-details="${idx}">Details</button>
-        <button class="btn" disabled>${isPicked ? "Picked" : "View only"}</button>
+        <button class="btn" data-details="${idx}">Детали</button>
+        <button class="btn" disabled>${isPicked ? "Выбран" : "Только просмотр"}</button>
       </div>
     </div>
   </div>`;
@@ -127,15 +127,15 @@ function renderTeams(){
       </div>`;
   }).join("");
 
-  els.turnPill.textContent = state.started ? `Turn: Team ${state.turnIndex+1} (${teamName(state,state.turnIndex)})` : "Turn: —";
+  els.turnPill.textContent = state.started ? `Ход: Команда ${state.turnIndex+1} (${teamName(state,state.turnIndex)})` : "Ход: —";
   els.countPill.textContent = `${state.history.length} / ${maxTotal(state)}`;
   bindRankClicks();
 }
 
 function renderStatus(){
-  if(!state.started) setStatus("Waiting for host…", "none");
-  else if(state.ended) setStatus("Draft finished", "warn");
-  else setStatus("Draft in progress", "ok");
+  if(!state.started) setStatus("Ожидание хоста…", "none");
+  else if(state.ended) setStatus("Драфт завершён", "warn");
+  else setStatus("Драфт идёт", "ok");
 }
 function render(){
   renderStatus();

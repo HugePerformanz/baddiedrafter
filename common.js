@@ -185,7 +185,7 @@ function nextTurnAfterPick(state){
   }
 }
 
-function teamLabel(i){ return `Team ${i+1}`; }
+function teamLabel(i){ return `Команда ${i+1}`; }
 function teamName(state,i){ return state.captains[i]?.trim() ? state.captains[i].trim() : teamLabel(i); }
 function totalPickedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
 function maxTotal(state){ return state.maxPicks * TEAM_COUNT; }
@@ -195,7 +195,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
   const picked = (opts.pickedSet || new Set()).has(idx);
   const canPickNow = opts.canPick && !picked && totalPickedByTeam(state, state.turnIndex) < state.maxPicks;
   const allowPick = opts.allowPick && canPickNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
-  const btnText = !state.started ? "Waiting" : picked ? "Picked" : `Pick for Team ${state.turnIndex+1}`;
+  const btnText = !state.started ? "Ожидание" : picked ? "Выбран" : `Пикнуть за Команду ${state.turnIndex+1}`;
   return `
   <div class="player ${picked ? "picked" : ""}">
     <div class="player-inner">
@@ -208,7 +208,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
 
       <div class="player-actions">
         <button class="btn primary" ${allowPick ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
-        <button class="btn" data-details="${idx}">Details</button>
+        <button class="btn" data-details="${idx}">Детали</button>
       </div>
     </div>
   </div>`;
@@ -218,12 +218,12 @@ function playerDetailsHTML(player){
   const f = (k,v) => `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
   const link = player.lol_acc ? `<a href="${esc(player.lol_acc)}" target="_blank" rel="noreferrer">${esc(player.lol_acc)}</a>` : "-";
   return [
-    f("Discord nick", esc(player.discord_name || "-")),
-    f("Main role", esc(player.main_role_raw || "-")),
-    f("Off role", esc(player.off_role_raw || "-")),
-    f("Peak rank", esc(player.peak_elo_raw || "-")),
-    f("LoL account", link),
-    f("Main champs", esc(player.main_role_char || "-")),
-    f("Off champs", esc(player.off_role_char || "-")),
+    f("Ник в Discord", esc(player.discord_name || "-")),
+    f("Основная роль", esc(player.main_role_raw || "-")),
+    f("Вторая роль", esc(player.off_role_raw || "-")),
+    f("Пиковый ранг", esc(player.peak_elo_raw || "-")),
+    f("Аккаунт LoL", link),
+    f("Мейн чемпы", esc(player.main_role_char || "-")),
+    f("Офф чемпы", esc(player.off_role_char || "-")),
   ].join("");
 }
