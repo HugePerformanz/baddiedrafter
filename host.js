@@ -1,7 +1,8 @@
 // Host logic
 const bus = createBus();
 let state = loadState();
-const isHost = !!(window.DraftRoom && window.DraftRoom.isHost);
+const hostKeyParam = new URLSearchParams(window.location.search).get("hostKey") || "";
+const isHost = !!hostKeyParam || !!(window.DraftRoom && window.DraftRoom.isHost);
 
 
 const els = {

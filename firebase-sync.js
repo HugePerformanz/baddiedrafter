@@ -68,3 +68,6 @@ window.FirebaseDraft = {
     }, { merge: true });
   }
 };
+
+window.FirebaseDraftReady = true;
+window.dispatchEvent(new Event("FirebaseDraftReady"));

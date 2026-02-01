@@ -123,21 +123,49 @@ a{color:inherit}
   background:radial-gradient(700px 260px at 10% 0%, rgba(255,46,77,.14), transparent 60%);
   pointer-events:none;
 }
-.player-inner{position:relative}
+.player-inner{
+  position:relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
 .player-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.player-name{font-weight:950;font-size:16px;letter-spacing:.2px; line-height:1.2}
-.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.player-name{
+  font-weight:950;
+  font-size:16px;
+  letter-spacing:.2px;
+  line-height:1.2;
+  display:flex;
+  justify-content:center;
+  width:100%;
+  text-align:center;
+}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
 .badge{
-  font-size:12px;
+  font-size:20px;
   padding:6px 10px;
   border-radius:999px;
   border:1px solid rgba(255,255,255,.10);
   background:rgba(255,255,255,.04);
   font-weight:900;
   color:rgba(255,255,255,.88);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:1;
+  min-height:40px;
+  min-width:40px;
 }
-.badge.red{border-color:rgba(255,46,77,.38);background:rgba(255,46,77,.10)}
-.player-actions{margin-top:10px;display:flex;gap:10px}
+.badge.red{
+  border-color:rgba(255,46,77,.38);
+  background:rgba(255,46,77,.10);
+  width:66px;
+  height:66px;
+  padding:0;
+  text-transform:uppercase;
+}
+.player-actions{margin-top:10px;display:flex;gap:10px; justify-content: center}
 .player-actions .btn{flex:1}
 .player.picked{opacity:.55;filter:grayscale(.4)}
 
@@ -172,11 +200,22 @@ a{color:inherit}
   background:rgba(255,255,255,.03);
   border-radius:18px;
   padding:10px;
-  display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
 }
-.pick .left{display:flex;flex-direction:column;gap:6px}
+.pick .left{display:flex;flex-direction:column;gap:8px}
 .pick .nick{font-weight:950}
-.pick .mini{font-size:12px;color:var(--muted)}
+.pick .mini{
+  font-size:16px;
+  color:var(--muted);
+  font-weight:900;
+  letter-spacing:.2px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pick .mini .badge.rank{min-width:50px;min-height:50px}
+.pick .mini .rank-icon{max-width:42px;max-height:42px}
 
 /* Modals */
 .modal-backdrop{
@@ -211,16 +250,21 @@ a{color:inherit}
 
 
 .rank-icon{
-  width:28px;
-  height:28px;
+  width:82%;
+  height:82%;
+  max-width:50px;
+  max-height:50px;
   object-fit:contain;
 }
 .badge.rank{
-  padding:6px 8px;
+  padding:4px;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:6px;
+  min-width:60px;
+  min-height:60px;
+  overflow:hidden;
 }
 .rank-text{
   font-size:12px;
@@ -233,4 +277,6 @@ a{color:inherit}
   display:flex;
   align-items:center;
   justify-content:center;
+  width:100%;
+  height:100%;
 }

@@ -19,15 +19,15 @@ const RANK_ICONS = {
   iron: "assets/ranks/iron.svg",
   bronze: "assets/ranks/bronze.svg",
   silver: "assets/ranks/silver.svg",
-  gold: "assets/ranks/gold.svg",
-  platinum: "assets/ranks/platinum.svg",
-  emerald: "assets/ranks/emerald.svg",
-  diamond: "assets/ranks/diamond.svg",
-  master: "assets/ranks/master.svg",
-  gm: "assets/ranks/grandmaster.svg",
-  grandmaster: "assets/ranks/grandmaster.svg",
-  gmt: "assets/ranks/grandmaster.svg",
-  challenger: "assets/ranks/challenger.webp"
+  gold: "assets/ranks/gold.png",
+  platinum: "assets/ranks/platinum.png",
+  emerald: "assets/ranks/emerald.png",
+  diamond: "assets/ranks/diamond.png",
+  master: "assets/ranks/master.png",
+  gm: "assets/ranks/grandmaster.png",
+  grandmaster: "assets/ranks/grandmaster.png",
+  gmt: "assets/ranks/grandmaster.png",
+  challenger: "assets/ranks/challenger.png"
 };
 
 function rankKey(rankRaw){
@@ -144,8 +144,16 @@ async function publish(bus, state){
 }
 function subscribe(bus, onState){
   // Firebase realtime (multi-device)
-  if(window.FirebaseDraft?.listen){
-    try{ window.FirebaseDraft.listen(onState); }catch(_){ /* ignore */ }
+  const tryListen = ()=>{
+    if(window.FirebaseDraft?.listen){
+      try{ window.FirebaseDraft.listen(onState); }catch(_){ /* ignore */ }
+      return true;
+    }
+    return false;
+  };
+  // Try immediately, then wait for firebase-sync.js to finish loading if needed.
+  if(!tryListen()){
+    window.addEventListener("FirebaseDraftReady", ()=>{ tryListen(); }, { once: true });
   }
   // Fallback: localStorage updates (same device)
   window.addEventListener("storage", (e)=>{
@@ -191,13 +199,13 @@ function compactPlayerCardHTML(state, player, idx, opts){
   return `
   <div class="player ${picked ? "picked" : ""}">
     <div class="player-inner">
-      <div class="player-top">
+
         <div class="player-name">${esc(player.discord_name || "-")}</div>
         <div class="badges">
           <div class="badge red">${esc(player.main_role_raw || "-")}</div>
           <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
         </div>
-      </div>
+
       <div class="player-actions">
         <button class="btn primary" ${allowPick ? "" : "disabled"} data-pick="${idx}">${esc(btnText)}</button>
         <button class="btn" data-details="${idx}">Details</button>

@@ -79,7 +79,7 @@ function viewOnlyCardHTML(state, player, idx, picked){
         <div class="player-name">${esc(player.discord_name || "-")}</div>
         <div class="badges">
           <div class="badge red">${esc(player.main_role_raw || "-")}</div>
-          <div class="badge">${esc(player.peak_elo_raw || "-")}</div>
+          <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
         </div>
       </div>
       <div class="player-actions">
