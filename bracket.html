@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BADDIE Draft • Турнирная сетка</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">BADDIE Draft (Сетка)</div>
+        <div class="subtitle">Основной плей-офф + ARAM сетка</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="index.html">← Назад к драфту</a>
+    </div>
+  </header>
+
+  <main class="sb-wrap">
+    <section class="sb-panel">
+      <h1 class="sb-title">PLAYOFFS • 8 TEAMS</h1>
+
+      <div class="sb-scroll">
+        <div class="sb-board">
+          <svg class="sb-lines" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M160 102 H190 M160 202 H190 M190 102 V202 M190 152 H210" />
+            <path d="M160 362 H190 M160 462 H190 M190 362 V462 M190 412 H210" />
+            <path d="M330 152 H360 M330 412 H360 M360 152 V412 M360 282 H390" />
+            <path d="M510 282 H550 M650 282 H710" />
+            <path d="M1060 102 H1030 M1060 202 H1030 M1030 102 V202 M1030 152 H1000" />
+            <path d="M1060 362 H1030 M1060 462 H1030 M1030 362 V462 M1030 412 H1000" />
+            <path d="M880 152 H850 M880 412 H850 M850 152 V412 M850 282 H830" />
+          </svg>
+
+          <div class="sb-node left n-lq1" data-bracket-slot="qf_a_1">—</div>
+          <div class="sb-node left n-lq2" data-bracket-slot="qf_a_2">—</div>
+          <div class="sb-node left n-lq3" data-bracket-slot="qf_b_1">—</div>
+          <div class="sb-node left n-lq4" data-bracket-slot="qf_b_2">—</div>
+          <div class="sb-node left n-ls1" data-bracket-slot="sf_left_1">—</div>
+          <div class="sb-node left n-ls2" data-bracket-slot="sf_left_2">—</div>
+          <div class="sb-node left n-lf" data-bracket-slot="final_1">—</div>
+
+          <div class="sb-node champion n-champ" data-bracket-slot="winner">—</div>
+
+          <div class="sb-node right n-rf" data-bracket-slot="final_2">—</div>
+          <div class="sb-node right n-rs1" data-bracket-slot="sf_right_1">—</div>
+          <div class="sb-node right n-rs2" data-bracket-slot="sf_right_2">—</div>
+          <div class="sb-node right n-rq1" data-bracket-slot="qf_c_1">—</div>
+          <div class="sb-node right n-rq2" data-bracket-slot="qf_c_2">—</div>
+          <div class="sb-node right n-rq3" data-bracket-slot="qf_d_1">—</div>
+          <div class="sb-node right n-rq4" data-bracket-slot="qf_d_2">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sb-panel">
+      <h2 class="sb-title sb-title-small">ARAM • 4 TEAMS</h2>
+
+      <div class="sb-scroll">
+        <div class="sb-board-aram">
+          <svg class="sb-lines" viewBox="0 0 900 420" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M130 110 H170 M130 290 H170 M170 110 V290 M170 200 H210" />
+            <path d="M770 110 H730 M770 290 H730 M730 110 V290 M730 200 H710" />
+            <path d="M330 200 H360 M540 200 H590" />
+          </svg>
+
+          <div class="sb-node left a-l1" data-bracket-slot="aram_sf_a_1">—</div>
+          <div class="sb-node left a-l2" data-bracket-slot="aram_sf_a_2">—</div>
+          <div class="sb-node right a-r1" data-bracket-slot="aram_sf_b_1">—</div>
+          <div class="sb-node right a-r2" data-bracket-slot="aram_sf_b_2">—</div>
+
+          <div class="sb-node left a-lf" data-bracket-slot="aram_final_1">—</div>
+          <div class="sb-node right a-rf" data-bracket-slot="aram_final_2">—</div>
+          <div class="sb-node champion a-win" data-bracket-slot="aram_winner">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="firebase-sync.js"></script>
+  <script src="common.js"></script>
+  <script src="bracket.js"></script>
+</body>
+</html>

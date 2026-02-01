@@ -105,6 +105,7 @@ function blankState(){
     players: DEFAULT_PLAYERS.slice(),
     history: [],
     picked: [],
+    bracket: {},
     updatedAt: Date.now()
   };
 }
@@ -118,6 +119,7 @@ function loadState(){
     if(!Array.isArray(s.captains)) s.captains = Array.from({length: TEAM_COUNT}, ()=>"");
     if(!Array.isArray(s.history)) s.history = [];
     if(!Array.isArray(s.picked)) s.picked = [];
+    if(!s.bracket || typeof s.bracket !== "object") s.bracket = {};
     s.updatedAt = s.updatedAt || Date.now();
     return s;
   }catch(_){
@@ -196,6 +198,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
   const canPickNow = opts.canPick && !picked && totalPickedByTeam(state, state.turnIndex) < state.maxPicks;
   const allowPick = opts.allowPick && canPickNow && (opts.myTeamIndex == null || opts.myTeamIndex === state.turnIndex);
   const btnText = !state.started ? "Ожидание" : picked ? "Выбран" : `Пикнуть за Команду ${state.turnIndex+1}`;
+  const serverBadge = player.server ? `<div class="badge">${esc(player.server)}</div>` : "";
   return `
   <div class="player ${picked ? "picked" : ""}">
     <div class="player-inner">
@@ -204,6 +207,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
         <div class="badges">
           <div class="badge red">${esc(player.main_role_raw || "-")}</div>
           <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
+          ${serverBadge}
         </div>
 
       <div class="player-actions">
@@ -222,6 +226,7 @@ function playerDetailsHTML(player){
     f("Основная роль", esc(player.main_role_raw || "-")),
     f("Вторая роль", esc(player.off_role_raw || "-")),
     f("Пиковый ранг", esc(player.peak_elo_raw || "-")),
+    f("Сервер", esc(player.server || "-")),
     f("Аккаунт LoL", link),
     f("Мейн чемпы", esc(player.main_role_char || "-")),
     f("Офф чемпы", esc(player.off_role_char || "-")),

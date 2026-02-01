@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -17,6 +17,7 @@
     </div>
     <div class="top-actions">
       <a class="ghost" href="captain.html" target="_blank" rel="noreferrer">🧑‍✈️ Страница капитана</a>
+      <a class="ghost" id="btnOpenBracket" href="bracket.html" target="_blank" rel="noreferrer">🏆 Турнирная сетка</a>
       <button id="btnOpenImport" class="ghost">📥 Импорт CSV</button>
       <button id="btnExport" class="ghost">📤 Экспорт</button>
       <button id="btnResetAll" class="ghost danger">↻ Сброс</button>
@@ -99,6 +100,95 @@
 
       <div class="teams8" id="teamsWrap"></div>
     </section>
+
+    <section class="panel" id="hostBracketControls">
+      <div class="panel-head">
+        <div>
+          <div class="h">Результаты турнира</div>
+          <div class="p">Выбирай команды на каждую стадию: основная сетка (8 команд) + ARAM сетка (4 команды).</div>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="card-h">1/4 финала: левая часть</div>
+          <label class="tiny">Матч A: команда 1</label>
+          <select class="select" data-bracket-key="qf_a_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч A: команда 2</label>
+          <select class="select" data-bracket-key="qf_a_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Матч B: команда 1</label>
+          <select class="select" data-bracket-key="qf_b_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч B: команда 2</label>
+          <select class="select" data-bracket-key="qf_b_2"></select>
+        </div>
+
+        <div class="card">
+          <div class="card-h">1/4 финала: правая часть</div>
+          <label class="tiny">Матч C: команда 1</label>
+          <select class="select" data-bracket-key="qf_c_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч C: команда 2</label>
+          <select class="select" data-bracket-key="qf_c_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Матч D: команда 1</label>
+          <select class="select" data-bracket-key="qf_d_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч D: команда 2</label>
+          <select class="select" data-bracket-key="qf_d_2"></select>
+        </div>
+
+        <div class="card">
+          <div class="card-h">1/2 финала, финал, победитель</div>
+          <label class="tiny">Левая 1/2: участник 1</label>
+          <select class="select" data-bracket-key="sf_left_1"></select>
+          <label class="tiny" style="margin-top:10px">Левая 1/2: участник 2</label>
+          <select class="select" data-bracket-key="sf_left_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Правая 1/2: участник 1</label>
+          <select class="select" data-bracket-key="sf_right_1"></select>
+          <label class="tiny" style="margin-top:10px">Правая 1/2: участник 2</label>
+          <select class="select" data-bracket-key="sf_right_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Финал: участник 1</label>
+          <select class="select" data-bracket-key="final_1"></select>
+          <label class="tiny" style="margin-top:10px">Финал: участник 2</label>
+          <select class="select" data-bracket-key="final_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Победитель</label>
+          <select class="select" data-bracket-key="winner"></select>
+        </div>
+      </div>
+
+      <div class="grid3" style="margin-top:12px">
+        <div class="card">
+          <div class="card-h">ARAM 1/2 финала (4 команды)</div>
+          <label class="tiny">Матч ARAM A: команда 1</label>
+          <select class="select" data-bracket-key="aram_sf_a_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч ARAM A: команда 2</label>
+          <select class="select" data-bracket-key="aram_sf_a_2"></select>
+
+          <label class="tiny" style="margin-top:10px">Матч ARAM B: команда 1</label>
+          <select class="select" data-bracket-key="aram_sf_b_1"></select>
+          <label class="tiny" style="margin-top:10px">Матч ARAM B: команда 2</label>
+          <select class="select" data-bracket-key="aram_sf_b_2"></select>
+        </div>
+
+        <div class="card">
+          <div class="card-h">ARAM финал и победитель</div>
+          <label class="tiny">ARAM финал: участник 1</label>
+          <select class="select" data-bracket-key="aram_final_1"></select>
+          <label class="tiny" style="margin-top:10px">ARAM финал: участник 2</label>
+          <select class="select" data-bracket-key="aram_final_2"></select>
+
+          <label class="tiny" style="margin-top:10px">ARAM победитель</label>
+          <select class="select" data-bracket-key="aram_winner"></select>
+        </div>
+      </div>
+
+      <div class="row end" style="margin-top:12px">
+        <div class="tiny" id="bracketSaveHint">Не сохранено</div>
+        <button class="btn primary" id="btnSaveBracket">Сохранить результаты</button>
+      </div>
+    </section>
   </main>
 
   <!-- Import modal -->
@@ -154,3 +244,6 @@
   <script src="host.js"></script>
 </body>
 </html>
+
+
+

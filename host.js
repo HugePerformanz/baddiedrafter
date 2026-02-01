@@ -1,4 +1,4 @@
-// Host logic
+﻿// Host logic
 const bus = createBus();
 let state = loadState();
 const hostKeyParam = new URLSearchParams(window.location.search).get("hostKey") || "";
@@ -22,6 +22,7 @@ const els = {
   turnPill: document.getElementById("turnPill"),
   countPill: document.getElementById("countPill"),
   btnCopyCaptainLink: document.getElementById("btnCopyCaptainLink"),
+  btnOpenBracket: document.getElementById("btnOpenBracket"),
   btnOpenImport: document.getElementById("btnOpenImport"),
   importModal: document.getElementById("importModal"),
   btnCloseImport: document.getElementById("btnCloseImport"),
@@ -38,6 +39,8 @@ const els = {
   detailsTitle: document.getElementById("detailsTitle"),
   detailsBody: document.getElementById("detailsBody"),
   btnCloseDetails: document.getElementById("btnCloseDetails"),
+  btnSaveBracket: document.getElementById("btnSaveBracket"),
+  bracketSaveHint: document.getElementById("bracketSaveHint"),
 };
 
 function setStatus(text, kind){
@@ -140,13 +143,68 @@ function renderStatus(){
   else if(state.ended) setStatus("Драфт завершён", "warn");
   else setStatus("Драфт идёт", "ok");
 }
+const BRACKET_STAGE_KEYS = [
+  "qf_a_1","qf_a_2","qf_b_1","qf_b_2","qf_c_1","qf_c_2","qf_d_1","qf_d_2",
+  "sf_left_1","sf_left_2","sf_right_1","sf_right_2",
+  "final_1","final_2","winner",
+  "aram_sf_a_1","aram_sf_a_2","aram_sf_b_1","aram_sf_b_2",
+  "aram_final_1","aram_final_2","aram_winner"
+];
+
+function ensureBracketState(){
+  if(!state.bracket || typeof state.bracket !== "object") state.bracket = {};
+  BRACKET_STAGE_KEYS.forEach((k)=>{
+    if(typeof state.bracket[k] !== "string") state.bracket[k] = "";
+  });
+}
+
+function teamChoices(){
+  return Array.from({length: TEAM_COUNT}, (_,i)=> teamName(state, i));
+}
+
+function fillBracketSelect(selectEl, selectedValue){
+  const current = (selectedValue && selectedValue.trim()) ? selectedValue : "";
+  const choices = teamChoices();
+  const hasCurrent = current && choices.includes(current);
+  const list = hasCurrent ? choices : (current ? [current, ...choices] : choices);
+  selectEl.innerHTML = ['<option value="">—</option>', ...list.map((name)=>`<option value="${esc(name)}">${esc(name)}</option>`)].join("");
+  selectEl.value = current;
+}
+
+function renderBracketControls(){
+  ensureBracketState();
+  const stageSelects = document.querySelectorAll("[data-bracket-key]");
+  stageSelects.forEach((sel)=>{
+    const key = sel.getAttribute("data-bracket-key") || "";
+    fillBracketSelect(sel, state.bracket[key] || "");
+  });
+}
+
+function saveBracketResults(){
+  if(!isHost) return;
+  ensureBracketState();
+  document.querySelectorAll("[data-bracket-key]").forEach((sel)=>{
+    const key = sel.getAttribute("data-bracket-key");
+    if(key) state.bracket[key] = sel.value || "";
+  });
+  publish(bus, state);
+  if(els.bracketSaveHint){
+    els.bracketSaveHint.textContent = "Сохранено";
+    setTimeout(()=>{
+      if(els.bracketSaveHint) els.bracketSaveHint.textContent = "Не сохранено";
+    }, 1200);
+  }
+}
+
 function render(){
+  ensureBracketState();
   els.pickRule.value = state.pickRule;
   els.maxPicks.value = state.maxPicks;
   renderStatus();
   renderPlayers();
   bindRankClicks();
   renderTeams();
+  renderBracketControls();
 }
 
 function startDraft(){
@@ -223,6 +281,7 @@ function doImport(){
     main_role_raw: r.main_role_raw,
     off_role_raw: r.off_role_raw,
     peak_elo_raw: r.peak_elo_raw,
+    server: r.server || "",
     lol_acc: r.lol_acc,
     main_role_char: r.main_role_char,
     off_role_char: r.off_role_char,
@@ -277,6 +336,12 @@ function copyCaptainLink(){
   }).catch(()=> alert("Не удалось скопировать. Открой captain.html вручную."));
 }
 
+function updateBracketLink(){
+  if(!els.btnOpenBracket) return;
+  const room = (window.DraftRoom && window.DraftRoom.roomId) ? window.DraftRoom.roomId : "default";
+  els.btnOpenBracket.href = `bracket.html?room=${encodeURIComponent(room)}`;
+}
+
 
 function bindRankClicks(){
   document.querySelectorAll('[data-rank]').forEach(el=>{
@@ -322,6 +387,12 @@ els.btnCopy.addEventListener("click", copyExport);
 els.btnDownloadJson.addEventListener("click", downloadJson);
 
 els.btnCopyCaptainLink.addEventListener("click", copyCaptainLink);
+if(els.btnSaveBracket) els.btnSaveBracket.addEventListener("click", saveBracketResults);
+document.querySelectorAll("[data-bracket-key]").forEach((sel)=>{
+  sel.addEventListener("change", ()=>{
+    if(els.bracketSaveHint) els.bracketSaveHint.textContent = "Не сохранено";
+  });
+});
 
 els.btnCloseDetails.addEventListener("click", closeDetails);
 els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeDetails(); });
@@ -329,7 +400,7 @@ els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal
 
 if(!isHost){
   // Disable host-only controls
-  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport].forEach(b=>{
+  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport, els.btnSaveBracket].forEach(b=>{
     if(b) b.disabled = true;
   });
   setStatus("Ключ хоста не указан (только просмотр)", "warn");
@@ -344,5 +415,11 @@ subscribe(bus, (s)=>{
 });
 
 hydrateFilters();
+updateBracketLink();
 publish(bus, state);
 render();
+
+
+
+
+

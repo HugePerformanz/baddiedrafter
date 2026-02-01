@@ -72,6 +72,7 @@ function closeDetails(){ els.detailsModal.classList.add("hidden"); }
 
 function viewOnlyCardHTML(state, player, idx, picked){
   const isPicked = picked.has(idx);
+  const serverBadge = player.server ? `<div class="badge">${esc(player.server)}</div>` : "";
   return `
   <div class="player ${isPicked ? "picked" : ""}">
     <div class="player-inner">
@@ -80,6 +81,7 @@ function viewOnlyCardHTML(state, player, idx, picked){
         <div class="badges">
           <div class="badge red">${esc(player.main_role_raw || "-")}</div>
           <div class="badge rank">${rankBadgeHTML(player.peak_elo_raw)}</div>
+          ${serverBadge}
         </div>
       </div>
       <div class="player-actions">
