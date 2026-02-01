@@ -61,14 +61,14 @@ function sortPlayers(list){
   return arr;
 }
 
-function openДетали(idx){
+function openDetails(idx){
   const p = state.players[idx];
   if(!p) return;
   els.detailsTitle.textContent = `Player details: ${p.discord_name || "-"}`;
-  els.detailsBody.innerHTML = playerДеталиHTML(p);
+  els.detailsBody.innerHTML = playerDetailsHTML(p);
   els.detailsModal.classList.remove("hidden");
 }
-function closeДетали(){ els.detailsModal.classList.add("hidden"); }
+function closeDetails(){ els.detailsModal.classList.add("hidden"); }
 
 function viewOnlyCardHTML(state, player, idx, picked){
   const isВыбран = picked.has(idx);
@@ -99,7 +99,7 @@ function renderPlayers(){
   els.players.innerHTML = sorted.map(x => viewOnlyCardHTML(state, x.p, x.idx, picked)).join("");
 
   document.querySelectorAll("[data-details]").forEach(btn=>{
-    btn.addEventListener("click", ()=> openДетали(Number(btn.getAttribute("data-details"))));
+    btn.addEventListener("click", ()=> openDetails(Number(btn.getAttribute("data-details"))));
   });
   bindRankClicks();
 }
@@ -173,8 +173,8 @@ els.fElo.addEventListener("change", renderPlayers);
 els.btnClearFilters.addEventListener("click", ()=>{ els.q.value=""; els.fMainRole.value=""; els.fElo.value=""; renderPlayers(); });
 els.btnReconnect.addEventListener("click", ()=>{ state = loadState(); hydrateFilters(); render(); });
 
-if(els.btnCloseDetails) els.btnCloseDetails.addEventListener("click", closeДетали);
-els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeДетали(); });
+if(els.btnCloseDetails) els.btnCloseDetails.addEventListener("click", closeDetails);
+els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeDetails(); });
 
 subscribe(bus, (s)=>{
   if(!state.updatedAt || (s.updatedAt && s.updatedAt >= state.updatedAt)){

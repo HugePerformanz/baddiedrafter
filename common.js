@@ -159,7 +159,7 @@ function subscribe(bus, onState){
 }
 
 // Turn logic
-function nextTurnAfterВыбрать(state){
+function nextTurnAfterChoose(state){
   if(state.pickRule === "round_robin"){
     state.turnIndex = (state.turnIndex + 1) % TEAM_COUNT;
     return;
@@ -182,7 +182,7 @@ function nextTurnAfterВыбрать(state){
 
 function teamLabel(i){ return `Team ${i+1}`; }
 function teamName(state,i){ return state.captains[i]?.trim() ? state.captains[i].trim() : teamLabel(i); }
-function totalВыбратьedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
+function totalPickedByTeam(state,i){ return state.history.filter(x=>x.teamIndex===i).length; }
 function maxTotal(state){ return state.maxВыбратьs * TEAM_COUNT; }
 function pickedSet(state){ return new Set(state.picked || []); }
 
@@ -224,7 +224,7 @@ function compactPlayerCardHTML(state, player, idx, opts){
     </div>`;
 }
 
-function playerДеталиHTML(player){
+function playerDetailsHTML(player){
   const f = (k,v) => `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
   const link = player.lol_acc ? `<a href="${esc(player.lol_acc)}" target="_blank" rel="noreferrer">${esc(player.lol_acc)}</a>` : "-";
   return [
