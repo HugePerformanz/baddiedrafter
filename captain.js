@@ -19,7 +19,7 @@ const els = {
   detailsModal: document.getElementById("detailsModal"),
   detailsTitle: document.getElementById("detailsTitle"),
   detailsBody: document.getElementById("detailsBody"),
-  btnCloseДетали: document.getElementById("btnCloseДетали"),
+  btnCloseDetails: document.getElementById("btnCloseDetails"),
 };
 
 function setStatus(text, kind){
@@ -173,7 +173,7 @@ els.fElo.addEventListener("change", renderPlayers);
 els.btnClearFilters.addEventListener("click", ()=>{ els.q.value=""; els.fMainRole.value=""; els.fElo.value=""; renderPlayers(); });
 els.btnReconnect.addEventListener("click", ()=>{ state = loadState(); hydrateFilters(); render(); });
 
-els.btnCloseДетали.addEventListener("click", closeДетали);
+if(els.btnCloseDetails) els.btnCloseDetails.addEventListener("click", closeДетали);
 els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeДетали(); });
 
 subscribe(bus, (s)=>{
