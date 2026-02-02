@@ -19,10 +19,13 @@ const els = {
   btnClearFilters: document.getElementById("btnClearFilters"),
   players: document.getElementById("players"),
   teamsWrap: document.getElementById("teamsWrap"),
+  teamNamesWrap: document.getElementById("teamNamesWrap"),
+  btnSaveTeamNames: document.getElementById("btnSaveTeamNames"),
   turnPill: document.getElementById("turnPill"),
   countPill: document.getElementById("countPill"),
   btnCopyCaptainLink: document.getElementById("btnCopyCaptainLink"),
   btnOpenBracket: document.getElementById("btnOpenBracket"),
+  btnOpenRandomizer: document.getElementById("btnOpenRandomizer"),
   btnOpenImport: document.getElementById("btnOpenImport"),
   importModal: document.getElementById("importModal"),
   btnCloseImport: document.getElementById("btnCloseImport"),
@@ -138,6 +141,32 @@ function renderTeams(){
   bindRankClicks();
 }
 
+function renderTeamNameEditor(){
+  if(!els.teamNamesWrap) return;
+  els.teamNamesWrap.innerHTML = Array.from({length: TEAM_COUNT}, (_,i)=>`
+    <input
+      class="input"
+      type="text"
+      data-team-name-index="${i}"
+      value="${esc(state.captains[i] || "")}"
+      placeholder="Команда ${i+1}"
+    />
+  `).join("");
+}
+
+function saveTeamNames(){
+  if(!isHost) return;
+  const next = state.captains.slice();
+  document.querySelectorAll("[data-team-name-index]").forEach((input)=>{
+    const idx = Number(input.getAttribute("data-team-name-index"));
+    if(Number.isNaN(idx)) return;
+    next[idx] = (input.value || "").trim();
+  });
+  state.captains = next;
+  publish(bus, state);
+  render();
+}
+
 function renderStatus(){
   if(!state.started) setStatus("Не начато", "none");
   else if(state.ended) setStatus("Драфт завершён", "warn");
@@ -204,6 +233,7 @@ function render(){
   renderPlayers();
   bindRankClicks();
   renderTeams();
+  renderTeamNameEditor();
   renderBracketControls();
 }
 
@@ -340,6 +370,7 @@ function updateBracketLink(){
   if(!els.btnOpenBracket) return;
   const room = (window.DraftRoom && window.DraftRoom.roomId) ? window.DraftRoom.roomId : "default";
   els.btnOpenBracket.href = `bracket.html?room=${encodeURIComponent(room)}`;
+  if(els.btnOpenRandomizer) els.btnOpenRandomizer.href = `randomizer.html?room=${encodeURIComponent(room)}`;
 }
 
 
@@ -368,6 +399,7 @@ els.btnStart.addEventListener("click", startDraft);
 els.btnUndo.addEventListener("click", undo);
 els.btnEnd.addEventListener("click", endDraft);
 els.btnResetAll.addEventListener("click", resetAll);
+if(els.btnSaveTeamNames) els.btnSaveTeamNames.addEventListener("click", saveTeamNames);
 
 els.q.addEventListener("input", renderPlayers);
 els.sort.addEventListener("change", renderPlayers);
@@ -400,7 +432,7 @@ els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal
 
 if(!isHost){
   // Disable host-only controls
-  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport, els.btnSaveBracket].forEach(b=>{
+  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport, els.btnSaveBracket, els.btnSaveTeamNames].forEach(b=>{
     if(b) b.disabled = true;
   });
   setStatus("Ключ хоста не указан (только просмотр)", "warn");

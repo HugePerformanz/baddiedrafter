@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BADDIE Draft • Колесо фортуны</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <div class="title">BADDIE Draft (Рандомайзер)</div>
+        <div class="subtitle">Колесо фортуны</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="ghost" href="index.html">← Назад к хосту</a>
+    </div>
+  </header>
+
+  <main class="rnd-wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="h">Настройки колеса</div>
+          <div class="p">Впиши варианты по одному на строку: капитаны, команды, порядок пиков и т.д.</div>
+        </div>
+      </div>
+
+      <textarea id="rndValues" class="textarea rnd-input" spellcheck="false"></textarea>
+
+      <div class="row" style="margin-top:10px">
+        <button id="rndPresetCaptains" class="ghost">Капитаны 1-8</button>
+        <button id="rndPresetTeams" class="ghost">Команды 1-8</button>
+        <button id="rndUpdate" class="btn">Обновить колесо</button>
+      </div>
+      <div class="tiny" id="rndCount">Вариантов: 0</div>
+      <div class="rnd-list" id="rndList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="rnd-wheel-wrap">
+        <div class="rnd-pointer"></div>
+        <div class="rnd-wheel-rotor" id="rndRotor">
+          <canvas id="rndCanvas" width="560" height="560"></canvas>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="rndSpin" class="btn primary">Крутить</button>
+        <button id="rndStrike" class="btn">Вычеркнуть выпавшее</button>
+        <div class="pill" id="rndResult">Результат: —</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="randomizer.js"></script>
+</body>
+</html>
