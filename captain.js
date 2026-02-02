@@ -15,6 +15,7 @@ const els = {
   btnClearFilters: document.getElementById("btnClearFilters"),
   players: document.getElementById("players"),
   teamsWrap: document.getElementById("teamsWrap"),
+  btnOpenHost: document.getElementById("btnOpenHost"),
   btnReconnect: document.getElementById("btnReconnect"),
   detailsModal: document.getElementById("detailsModal"),
   detailsTitle: document.getElementById("detailsTitle"),
@@ -139,6 +140,13 @@ function renderStatus(){
   else if(state.ended) setStatus("Драфт завершён", "warn");
   else setStatus("Драфт идёт", "ok");
 }
+
+function updateHostLink(){
+  if(!els.btnOpenHost) return;
+  const room = (window.DraftRoom && window.DraftRoom.roomId) ? window.DraftRoom.roomId : "default";
+  els.btnOpenHost.href = `index.html?room=${encodeURIComponent(room)}`;
+}
+
 function render(){
   renderStatus();
   renderPlayers();
@@ -179,12 +187,12 @@ els.btnCloseDetails.addEventListener("click", closeDetails);
 els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal) closeDetails(); });
 
 subscribe(bus, (s)=>{
-  if(!state.updatedAt || (s.updatedAt && s.updatedAt >= state.updatedAt)){
-    state = s;
-    hydrateFilters();
-    render();
-  }
+  if(!s || typeof s !== "object") return;
+  state = s;
+  hydrateFilters();
+  render();
 });
 
+updateHostLink();
 hydrateFilters();
 render();

@@ -439,11 +439,10 @@ if(!isHost){
 }
 
 subscribe(bus, (s)=>{
-  if(!state.updatedAt || (s.updatedAt && s.updatedAt >= state.updatedAt)){
-    state = s;
-    hydrateFilters();
-    render();
-  }
+  if(!s || typeof s !== "object") return;
+  state = s;
+  hydrateFilters();
+  render();
 });
 
 hydrateFilters();

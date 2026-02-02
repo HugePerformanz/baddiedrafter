@@ -32,10 +32,9 @@ function updateBackLink(){
 }
 
 subscribe(bus, (s)=>{
-  if(!state.updatedAt || (s.updatedAt && s.updatedAt >= state.updatedAt)){
-    state = s;
-    renderBracket();
-  }
+  if(!s || typeof s !== "object") return;
+  state = s;
+  renderBracket();
 });
 
 updateBackLink();
