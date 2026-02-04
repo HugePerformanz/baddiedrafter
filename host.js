@@ -21,6 +21,11 @@ const els = {
   teamsWrap: document.getElementById("teamsWrap"),
   teamNamesWrap: document.getElementById("teamNamesWrap"),
   btnSaveTeamNames: document.getElementById("btnSaveTeamNames"),
+  swapTeamA: document.getElementById("swapTeamA"),
+  swapPlayerA: document.getElementById("swapPlayerA"),
+  swapTeamB: document.getElementById("swapTeamB"),
+  swapPlayerB: document.getElementById("swapPlayerB"),
+  btnSwapPlayers: document.getElementById("btnSwapPlayers"),
   turnPill: document.getElementById("turnPill"),
   countPill: document.getElementById("countPill"),
   btnCopyCaptainLink: document.getElementById("btnCopyCaptainLink"),
@@ -45,6 +50,29 @@ const els = {
   btnSaveBracket: document.getElementById("btnSaveBracket"),
   bracketSaveHint: document.getElementById("bracketSaveHint"),
 };
+
+function buildFinalTeams(){
+  return Array.from({length: TEAM_COUNT}, (_, teamIndex)=>{
+    const picks = state.history
+      .filter((x)=>x.teamIndex === teamIndex)
+      .map((x)=>({
+        playerIndex: x.playerIndex,
+        discord_name: state.players[x.playerIndex]?.discord_name || "",
+        main_role_raw: state.players[x.playerIndex]?.main_role_raw || "",
+        peak_elo_raw: state.players[x.playerIndex]?.peak_elo_raw || "",
+      }));
+    return {
+      teamIndex: teamIndex + 1,
+      teamName: teamName(state, teamIndex),
+      picks,
+    };
+  });
+}
+
+function publishState(){
+  state.finalTeams = buildFinalTeams();
+  publish(bus, state);
+}
 
 function setStatus(text, kind){
   els.statusPill.textContent = text;
@@ -163,7 +191,68 @@ function saveTeamNames(){
     next[idx] = (input.value || "").trim();
   });
   state.captains = next;
-  publish(bus, state);
+  publishState();
+  render();
+}
+
+function teamPickHistoryIndices(teamIdx){
+  return state.history
+    .map((x, historyIndex)=>({x, historyIndex}))
+    .filter((r)=>r.x.teamIndex === teamIdx)
+    .map((r)=>r.historyIndex);
+}
+
+function fillSwapTeamSelect(selectEl, selected){
+  if(!selectEl) return;
+  selectEl.innerHTML = Array.from({length: TEAM_COUNT}, (_,i)=>
+    `<option value="${i}">${esc(teamName(state, i))}</option>`
+  ).join("");
+  selectEl.value = String(Math.min(TEAM_COUNT - 1, Math.max(0, Number(selected || 0))));
+}
+
+function fillSwapPlayerSelect(teamSelectEl, playerSelectEl, selectedHistoryIndex){
+  if(!teamSelectEl || !playerSelectEl) return;
+  const teamIdx = Number(teamSelectEl.value || 0);
+  const indices = teamPickHistoryIndices(teamIdx);
+  playerSelectEl.innerHTML = indices.length
+    ? indices.map((historyIndex, order)=>{
+      const player = state.players[state.history[historyIndex].playerIndex];
+      const label = `${order + 1}. ${player?.discord_name || "—"}`;
+      return `<option value="${historyIndex}">${esc(label)}</option>`;
+    }).join("")
+    : '<option value="">Нет игроков</option>';
+  if(indices.length){
+    const next = indices.includes(Number(selectedHistoryIndex)) ? Number(selectedHistoryIndex) : indices[0];
+    playerSelectEl.value = String(next);
+  }
+}
+
+function renderSwapControls(){
+  if(!els.swapTeamA || !els.swapTeamB || !els.swapPlayerA || !els.swapPlayerB) return;
+  const prevTeamA = els.swapTeamA.value;
+  const prevTeamB = els.swapTeamB.value || "1";
+  const prevPlayerA = els.swapPlayerA.value;
+  const prevPlayerB = els.swapPlayerB.value;
+  fillSwapTeamSelect(els.swapTeamA, prevTeamA || 0);
+  fillSwapTeamSelect(els.swapTeamB, prevTeamB || 1);
+  fillSwapPlayerSelect(els.swapTeamA, els.swapPlayerA, prevPlayerA);
+  fillSwapPlayerSelect(els.swapTeamB, els.swapPlayerB, prevPlayerB);
+}
+
+function swapPlayers(){
+  if(!isHost) return;
+  const historyA = Number(els.swapPlayerA?.value);
+  const historyB = Number(els.swapPlayerB?.value);
+  if(Number.isNaN(historyA) || Number.isNaN(historyB)) return;
+  if(historyA === historyB) return;
+  const recA = state.history[historyA];
+  const recB = state.history[historyB];
+  if(!recA || !recB) return;
+  const t = recA.teamIndex;
+  recA.teamIndex = recB.teamIndex;
+  recB.teamIndex = t;
+  state.picked = state.history.map((x)=>x.playerIndex);
+  publishState();
   render();
 }
 
@@ -216,7 +305,7 @@ function saveBracketResults(){
     const key = sel.getAttribute("data-bracket-key");
     if(key) state.bracket[key] = sel.value || "";
   });
-  publish(bus, state);
+  publishState();
   if(els.bracketSaveHint){
     els.bracketSaveHint.textContent = "Сохранено";
     setTimeout(()=>{
@@ -234,6 +323,7 @@ function render(){
   bindRankClicks();
   renderTeams();
   renderTeamNameEditor();
+  renderSwapControls();
   renderBracketControls();
 }
 
@@ -246,7 +336,7 @@ function startDraft(){
   state.ended = false;
   state.turnIndex = 0;
   state.snakeDir = 1;
-  publish(bus, state);
+  publishState();
   render();
 }
 
@@ -265,7 +355,7 @@ function doPick(playerIndex){
   if(state.history.length >= maxTotal(state)) state.ended = true;
   else nextTurnAfterPick(state);
 
-  publish(bus, state);
+  publishState();
   render();
 }
 
@@ -278,12 +368,12 @@ function undo(){
   state.turnIndex = 0; state.snakeDir = 1;
   for(let i=0;i<state.history.length;i++) nextTurnAfterPick(state);
   state.ended = false;
-  publish(bus, state);
+  publishState();
   render();
 }
 function endDraft(){
   if(!isHost) return;
-  state.ended = true; publish(bus, state); render();
+  state.ended = true; publishState(); render();
 }
 function resetAll(){
   if(!isHost) return;
@@ -292,7 +382,7 @@ function resetAll(){
   state.started = false; state.ended = false;
   state.turnIndex = 0; state.snakeDir = 1;
   state.history = []; state.picked = [];
-  publish(bus, state); render();
+  publishState(); render();
 }
 
 function openImport(){ els.csvInput.value=""; els.importModal.classList.remove("hidden"); }
@@ -318,7 +408,7 @@ function doImport(){
   }));
   // reset draft
   state.started=false; state.ended=false; state.turnIndex=0; state.snakeDir=1; state.history=[]; state.picked=[];
-  publish(bus, state);
+  publishState();
   hydrateFilters();
   closeImport();
   render();
@@ -400,6 +490,9 @@ els.btnUndo.addEventListener("click", undo);
 els.btnEnd.addEventListener("click", endDraft);
 els.btnResetAll.addEventListener("click", resetAll);
 if(els.btnSaveTeamNames) els.btnSaveTeamNames.addEventListener("click", saveTeamNames);
+if(els.btnSwapPlayers) els.btnSwapPlayers.addEventListener("click", swapPlayers);
+if(els.swapTeamA) els.swapTeamA.addEventListener("change", ()=> fillSwapPlayerSelect(els.swapTeamA, els.swapPlayerA, ""));
+if(els.swapTeamB) els.swapTeamB.addEventListener("change", ()=> fillSwapPlayerSelect(els.swapTeamB, els.swapPlayerB, ""));
 
 els.q.addEventListener("input", renderPlayers);
 els.sort.addEventListener("change", renderPlayers);
@@ -432,7 +525,7 @@ els.detailsModal.addEventListener("click", (e)=>{ if(e.target===els.detailsModal
 
 if(!isHost){
   // Disable host-only controls
-  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport, els.btnSaveBracket, els.btnSaveTeamNames].forEach(b=>{
+  [els.btnStart, els.btnUndo, els.btnEnd, els.btnResetAll, els.btnOpenImport, els.btnExport, els.btnSaveBracket, els.btnSaveTeamNames, els.btnSwapPlayers].forEach(b=>{
     if(b) b.disabled = true;
   });
   setStatus("Ключ хоста не указан (только просмотр)", "warn");
@@ -447,7 +540,7 @@ subscribe(bus, (s)=>{
 
 hydrateFilters();
 updateBracketLink();
-publish(bus, state);
+publishState();
 render();
 
 

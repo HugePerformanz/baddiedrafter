@@ -106,6 +106,7 @@ function blankState(){
     history: [],
     picked: [],
     bracket: {},
+    finalTeams: [],
     updatedAt: Date.now()
   };
 }
@@ -120,6 +121,7 @@ function loadState(){
     if(!Array.isArray(s.history)) s.history = [];
     if(!Array.isArray(s.picked)) s.picked = [];
     if(!s.bracket || typeof s.bracket !== "object") s.bracket = {};
+    if(!Array.isArray(s.finalTeams)) s.finalTeams = [];
     s.updatedAt = s.updatedAt || Date.now();
     return s;
   }catch(_){
